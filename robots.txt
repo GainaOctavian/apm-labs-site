@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://apmlabs.dev/sitemap.xml
