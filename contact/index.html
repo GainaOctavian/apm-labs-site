@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact &amp; Feedback — APM Labs</title>
+  <meta name="description" content="Send anonymous product feedback, report a bug, request a feature, or contact APM Labs directly at support@apmlabs.dev." />
+  <link rel="canonical" href="https://apmlabs.dev/contact/" />
+  <link rel="icon" type="image/png" href="/assets/apm-labs-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07080b;
+      --bg-elev: #0d0f14;
+      --surface: #111319;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #f4f5f7;
+      --muted: #98a0ad;
+      --dim: #666e7c;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --red: #fb7185;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text); font-family: var(--sans);
+      font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+      min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden;
+    }
+    .bg-layer {
+      position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      background: radial-gradient(ellipse 68% 42% at 50% -12%, rgba(56, 189, 248, 0.11), transparent 68%);
+    }
+    .bg-dots {
+      position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 30%, transparent 100%);
+    }
+
+    .wrap { max-width: 1020px; width: 100%; margin: 0 auto; padding: 0 24px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 8, 11, 0.8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    }
+    header { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 11px; text-decoration: none;
+      color: var(--text); font-weight: 600; font-size: 14px; letter-spacing: 0.11em; white-space: nowrap;
+    }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border-strong); display: block; }
+    nav { display: flex; align-items: center; gap: 22px; font-size: 13.5px; font-weight: 500; }
+    nav a { color: var(--muted); text-decoration: none; white-space: nowrap; transition: color 140ms ease; }
+    nav a:hover, nav a.active { color: #fff; }
+
+    main { flex: 1; padding: 64px 0 72px; }
+    .hero { margin-bottom: 40px; max-width: 680px; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: 0.08em;
+      color: #6ee7b7; background: rgba(52, 211, 153, 0.08); border: 1px solid rgba(52, 211, 153, 0.24);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(32px, 4.4vw, 44px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; margin-bottom: 12px; color: #fff; }
+    .hero p { color: var(--muted); font-size: 16px; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(20, 23, 31, 0.78) 0%, rgba(13, 15, 20, 0.96) 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+    }
+
+    .field { margin-bottom: 18px; }
+    label {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 13px; font-weight: 600; color: #e2e8f0; margin-bottom: 7px;
+    }
+    label .opt { font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--dim); }
+
+    select, input[type="email"], textarea {
+      width: 100%;
+      background: #080a0e;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 11px 14px;
+      color: #f8fafc;
+      font-family: var(--sans);
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+    select:focus, input[type="email"]:focus, textarea:focus {
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+    }
+    textarea { min-height: 145px; resize: vertical; line-height: 1.55; }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border-strong); color: var(--muted);
+      font-size: 13px; font-weight: 500; padding: 7px 13px; border-radius: 8px; cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .pill:hover { color: #fff; border-color: rgba(255,255,255,0.25); }
+    .pill.active {
+      background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.45); color: #bae6fd;
+    }
+
+    .hp { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
+
+    .submit-btn {
+      width: 100%; padding: 13px 20px; border-radius: 10px; border: 0;
+      background: #f8fafc; color: #07080b; font-size: 14.5px; font-weight: 600; cursor: pointer;
+      transition: transform 140ms ease, opacity 140ms ease;
+    }
+    .submit-btn:hover { transform: translateY(-1px); background: #fff; }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .status-box {
+      display: none; margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+      font-size: 13.5px; line-height: 1.5;
+    }
+    .status-box.ok {
+      display: block; background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.35); color: #6ee7b7;
+    }
+    .status-box.err {
+      display: block; background: rgba(251, 113, 133, 0.1); border: 1px solid rgba(251, 113, 133, 0.35); color: #fda4af;
+    }
+
+    /* Right Direct Column */
+    .side-stack { display: flex; flex-direction: column; gap: 16px; }
+    .side-card {
+      background: var(--bg-elev); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset;
+    }
+    .side-label { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 8px; }
+    .side-card h2 { font-size: 17px; font-weight: 600; color: #fff; margin-bottom: 8px; }
+    .side-card p { font-size: 13.8px; color: var(--muted); line-height: 1.55; margin-bottom: 14px; }
+
+    .email-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #080a0e; border: 1px solid var(--border-strong); border-radius: 9px;
+      padding: 9px 10px 9px 14px; font-family: var(--mono); font-size: 13px; color: #e2e8f0;
+      margin-bottom: 10px;
+    }
+    .copy-btn {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); color: #e5e7eb;
+      font-family: var(--mono); font-size: 11px; padding: 5px 10px; border-radius: 7px; cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255,255,255,0.14); color: #fff; }
+    .copy-btn.copied { color: var(--green); border-color: rgba(52, 211, 153, 0.4); }
+
+    .direct-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13.5px; font-weight: 600; color: #bae6fd; text-decoration: none;
+    }
+    .direct-link:hover { text-decoration: underline; }
+
+    .side-links { display: flex; flex-direction: column; gap: 8px; }
+    .side-links a { font-size: 13.5px; color: var(--muted); text-decoration: none; }
+    .side-links a:hover { color: #fff; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 26px 0 38px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      font-size: 13.5px; color: var(--dim);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: #fff; }
+
+    @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) {
+      header { height: auto; padding: 14px 0; flex-direction: column; align-items: flex-start; gap: 10px; }
+      nav { gap: 16px; flex-wrap: wrap; font-size: 13px; }
+      main { padding: 44px 0 56px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true"></div>
+  <div class="bg-dots" aria-hidden="true"></div>
+
+  <div class="topbar">
+    <div class="wrap">
+      <header>
+        <a class="brand" href="/">
+          <img src="/assets/apm-labs-logo.png" alt="APM Labs" />
+          <span>APM LABS</span>
+        </a>
+        <nav>
+          <a href="/#products">Products</a>
+          <a href="/changelog/">Changelog</a>
+          <a href="https://legal.apmlabs.dev/">Legal</a>
+          <a href="/contact/" class="active">Feedback</a>
+        </nav>
+      </header>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <main>
+      <section class="hero">
+        <div class="kicker">ANONYMOUS-FIRST FEEDBACK &middot; DIRECT SUPPORT</div>
+        <h1>Send feedback or say hi.</h1>
+        <p>Spotted a bug, want a new IDE or inbox profile, or have a licensing question? Send it anonymously below or write straight to our inbox.</p>
+      </section>
+
+      <div class="layout">
+        <form id="fb-form" class="panel" novalidate>
+          <div class="field">
+            <label for="fb-product">Product</label>
+            <select id="fb-product" name="product">
+              <option value="GhostKey">GhostKey (Desktop &amp; IDE Shield)</option>
+              <option value="UmbraMail">UmbraMail (Chrome Extension)</option>
+              <option value="APM Labs">APM Labs / General</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Category</label>
+            <div class="pills" id="kind-pills">
+              <button type="button" class="pill active" data-kind="Feature Idea">Feature Idea</button>
+              <button type="button" class="pill" data-kind="Bug Report">Bug Report</button>
+              <button type="button" class="pill" data-kind="Licensing / Support">Licensing</button>
+              <button type="button" class="pill" data-kind="General">General</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fb-message">
+              <span>Message</span>
+              <span class="opt" id="char-count">0 / 4000</span>
+            </label>
+            <textarea id="fb-message" name="message" maxlength="4000" required placeholder="What broke, what IDE/inbox engine do you want next, or what would make this tool 10x better?"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="fb-email">
+              <span>Your email</span>
+              <span class="opt">OPTIONAL &middot; LEAVE BLANK TO STAY ANONYMOUS</span>
+            </label>
+            <input id="fb-email" name="email" type="email" autocomplete="email" placeholder="you@domain.com (optional)" />
+          </div>
+
+          <!-- Anti-bot honeypot -->
+          <input class="hp" type="text" name="website" id="fb-hp" tabindex="-1" autocomplete="off" />
+
+          <button id="fb-submit" class="submit-btn" type="submit">Send Feedback &rarr;</button>
+          <div id="fb-status" class="status-box" role="status" aria-live="polite"></div>
+        </form>
+
+        <aside class="side-stack">
+          <div class="side-card">
+            <div class="side-label">DIRECT EMAIL</div>
+            <h2>Prefer your own email client?</h2>
+            <p>Licensing questions, invoice requests, or private security reports go straight to the founder.</p>
+            <div class="email-row">
+              <span id="support-addr">support@apmlabs.dev</span>
+              <button class="copy-btn" type="button" id="copy-email">Copy</button>
+            </div>
+            <a class="direct-link" href="mailto:support@apmlabs.dev?subject=APM%20Labs%20Support">Open mail client &rarr;</a>
+          </div>
+
+          <div class="side-card">
+            <div class="side-label">PRIVACY GUARANTEE</div>
+            <h2>No tracking, no IP logging</h2>
+            <p style="margin-bottom:0;">Anonymous submissions contain only the product, category, and message you type. No analytics cookies, no third-party form trackers.</p>
+          </div>
+
+          <div class="side-card">
+            <div class="side-label">QUICK LINKS</div>
+            <div class="side-links">
+              <a href="/.well-known/security.txt">Security Disclosures (security.txt) &rarr;</a>
+              <a href="https://legal.apmlabs.dev/">Legal &amp; Privacy Hub &rarr;</a>
+              <a href="https://github.com/GainaOctavian/GhostKey-app/releases" target="_blank" rel="noopener">GhostKey Releases &amp; Checksums &rarr;</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 APM Labs</span>
+      <div class="footer-links">
+        <a href="/">Studio</a>
+        <a href="https://ghostkey.apmlabs.dev/">GhostKey</a>
+        <a href="/umbramail/">UmbraMail</a>
+        <a href="https://legal.apmlabs.dev/">Privacy &amp; Terms</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    let selectedKind = 'Feature Idea';
+    document.querySelectorAll('#kind-pills .pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#kind-pills .pill').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedKind = btn.dataset.kind;
+      });
+    });
+
+    const msgEl = document.getElementById('fb-message');
+    const countEl = document.getElementById('char-count');
+    msgEl.addEventListener('input', () => { countEl.textContent = `${msgEl.value.length} / 4000`; });
+
+    document.getElementById('copy-email').addEventListener('click', async (e) => {
+      try {
+        await navigator.clipboard.writeText('support@apmlabs.dev');
+        e.target.textContent = 'Copied';
+        e.target.classList.add('copied');
+        setTimeout(() => { e.target.textContent = 'Copy'; e.target.classList.remove('copied'); }, 1500);
+      } catch {}
+    });
+
+    const form = document.getElementById('fb-form');
+    const statusBox = document.getElementById('fb-status');
+    const submitBtn = document.getElementById('fb-submit');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusBox.className = 'status-box';
+      const message = msgEl.value.trim();
+      const email = document.getElementById('fb-email').value.trim();
+      if (message.length < 5) {
+        statusBox.textContent = 'Please write at least a few words so we know how to help.';
+        statusBox.className = 'status-box err';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      try {
+        const res = await fetch('https://license.apmlabs.dev/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            product: document.getElementById('fb-product').value,
+            kind: selectedKind,
+            message,
+            email,
+            website: document.getElementById('fb-hp').value,
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || 'Could not send right now.');
+        }
+        statusBox.textContent = email
+          ? 'Sent! Thank you — we will reply to your email if needed.'
+          : 'Sent anonymously! Thank you for helping make APM Labs tools better.';
+        statusBox.className = 'status-box ok';
+        form.reset();
+        countEl.textContent = '0 / 4000';
+      } catch (err) {
+        statusBox.textContent = `${err.message} You can also email support@apmlabs.dev directly.`;
+        statusBox.className = 'status-box err';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Feedback →';
+      }
+    });
+  </script>
+</body>
+</html>
