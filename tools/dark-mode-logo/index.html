@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Dark Mode Logo Fixer — Add White Halo to PNGs | APM Labs</title>
+  <meta name="description" content="Fix black transparent PNG logos that disappear in Gmail &amp; Outlook Dark Mode. Add a clean local white halo in 1 click — 100% in-browser, zero uploads." />
+  <meta name="theme-color" content="#07080b" />
+  <link rel="canonical" href="https://apmlabs.dev/tools/dark-mode-logo/" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+  <link rel="apple-touch-icon" href="/favicon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <meta property="og:site_name" content="APM Labs" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://apmlabs.dev/tools/dark-mode-logo/" />
+  <meta property="og:title" content="Free Dark Mode Logo Fixer — Add White Halo to PNGs" />
+  <meta property="og:description" content="Fix black transparent PNG logos that disappear in Gmail &amp; Outlook Dark Mode. 100% local in your browser, zero uploads." />
+  <meta property="og:image" content="https://apmlabs.dev/assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Dark Mode Logo Halo Fixer",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "url": "https://apmlabs.dev/tools/dark-mode-logo/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free 100% client-side tool that adds a clean white halo or safe pill to black transparent PNG logos so they stay readable in Gmail, Outlook, and Apple Mail Dark Mode while blending invisibly on Light Mode.",
+        "publisher": { "@type": "Organization", "name": "APM Labs", "url": "https://apmlabs.dev/" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I stop my black PNG logo from disappearing in Gmail Dark Mode?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Add a subtle 2-4px white outer halo around your transparent dark PNG. On white Light Mode backgrounds the halo is completely invisible, while on #181818 Gmail and Outlook Dark Mode backgrounds it creates a crisp readable outline around your brand mark."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my logos uploaded to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All image processing runs locally inside your browser using HTML5 Canvas. Your brand files never leave your machine."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #07080b;
+      --bg-elev: #0d0f14;
+      --surface: #111319;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #f4f5f7;
+      --muted: #98a0ad;
+      --dim: #666e7c;
+      --accent: #38bdf8;
+      --indigo: #818cf8;
+      --green: #34d399;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text); font-family: var(--sans);
+      font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+      min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden;
+    }
+    .bg-layer {
+      position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      background:
+        radial-gradient(ellipse 68% 42% at 50% -12%, rgba(56, 189, 248, 0.12), transparent 68%),
+        radial-gradient(ellipse 40% 30% at 85% 12%, rgba(129, 140, 248, 0.08), transparent 62%);
+    }
+    .bg-dots {
+      position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 30%, transparent 100%);
+    }
+
+    .wrap { max-width: 1060px; width: 100%; margin: 0 auto; padding: 0 24px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 8, 11, 0.8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    }
+    header { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand-group { display: flex; align-items: center; gap: 10px; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 11px; text-decoration: none;
+      color: var(--text); font-weight: 600; font-size: 14px; letter-spacing: 0.11em; white-space: nowrap;
+    }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border-strong); display: block; }
+    .nav-sep { color: var(--dim); font-family: var(--mono); font-size: 13px; }
+    .nav-crumb { font-family: var(--mono); font-size: 12px; color: #bae6fd; text-decoration: none; white-space: nowrap; }
+    nav { display: flex; align-items: center; gap: 22px; font-size: 13.5px; font-weight: 500; }
+    nav a { color: var(--muted); text-decoration: none; white-space: nowrap; transition: color 140ms ease; }
+    nav a:hover { color: #fff; }
+
+    main { flex: 1; padding: 52px 0 64px; }
+    .hero { text-align: center; max-width: 720px; margin: 0 auto 34px; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: 0.08em;
+      color: #6ee7b7; background: rgba(52, 211, 153, 0.08); border: 1px solid rgba(52, 211, 153, 0.24);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(30px, 4.4vw, 44px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; margin-bottom: 12px; color: #fff; }
+    .hero p { color: var(--muted); font-size: 16px; }
+
+    /* Workspace Shell */
+    .studio {
+      display: grid;
+      grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(20, 23, 31, 0.8) 0%, rgba(13, 15, 20, 0.96) 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      border: 1.5px dashed rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.04);
+      border-radius: 12px;
+      padding: 20px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 140ms ease, background 140ms ease;
+      margin-bottom: 18px;
+    }
+    .dropzone:hover, .dropzone.drag {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.09);
+    }
+    .dropzone strong { display: block; font-size: 14px; color: #fff; margin-bottom: 4px; }
+    .dropzone span { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+    .sample-row { display: flex; justify-content: center; margin-top: 10px; }
+    .sample-btn {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border-strong); color: #cbd5e1;
+      font-family: var(--mono); font-size: 11px; padding: 5px 10px; border-radius: 7px; cursor: pointer;
+    }
+    .sample-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+
+    /* Controls */
+    .ctrl { margin-bottom: 16px; }
+    .ctrl-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12.5px; font-weight: 600; color: #cbd5e1; margin-bottom: 7px;
+    }
+    .ctrl-val { font-family: var(--mono); font-size: 11.5px; color: var(--accent); }
+
+    .mode-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .mode-btn {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border-strong); color: var(--muted);
+      font-size: 12.5px; font-weight: 600; padding: 8px 6px; border-radius: 8px; cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .mode-btn.active {
+      background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.5); color: #e0f2fe;
+    }
+
+    .tone-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+    input[type="range"] {
+      width: 100%; accent-color: var(--accent); cursor: pointer;
+    }
+
+    .export-stack { display: flex; flex-direction: column; gap: 9px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .btn {
+      width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 16px; border-radius: 9px; font-size: 13.5px; font-weight: 600;
+      cursor: pointer; border: 1px solid transparent; text-decoration: none;
+      transition: transform 140ms ease, opacity 140ms ease, background 140ms ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, #38bdf8 0%, #34d399 100%); color: #05131c; }
+    .btn-ghost { background: rgba(255,255,255,0.04); border-color: var(--border-strong); color: #e2e8f0; }
+    .btn-ghost:hover { background: rgba(255,255,255,0.08); }
+    .btn-ghost.ok { color: var(--green); border-color: rgba(52, 211, 153, 0.45); }
+
+    /* Live Preview Side */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .stage-card {
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0b0d12;
+    }
+    .stage-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 14px; border-bottom: 1px solid var(--border);
+      font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+      background: rgba(255,255,255,0.02);
+    }
+    .stage-head .tag-dark { color: #6ee7b7; }
+    .stage-head .tag-light { color: #93c5fd; }
+
+    .stage-box {
+      height: 220px;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .stage-box.dark-bg { background: #181818; }
+    .stage-box.light-bg { background: #ffffff; }
+    .stage-box canvas {
+      max-width: 100%; max-height: 170px; width: auto; height: auto; display: block;
+    }
+
+    /* Before/After Dark Comparison Bar */
+    .compare-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #181818;
+    }
+    .compare-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 14px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-family: var(--mono); font-size: 11.5px; color: #fda4af;
+      background: rgba(0,0,0,0.3);
+    }
+    .compare-box {
+      height: 120px; display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .compare-box canvas { max-width: 100%; max-height: 92px; width: auto; height: auto; display: block; }
+
+    /* UmbraMail Promo Banner */
+    .umbra-banner {
+      margin-top: 28px;
+      background:
+        radial-gradient(ellipse 70% 80% at 10% 50%, rgba(129, 140, 248, 0.14), transparent 70%),
+        var(--bg-elev);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      border-radius: 16px;
+      padding: 22px 26px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .umbra-left { display: flex; align-items: center; gap: 14px; max-width: 620px; }
+    .umbra-left img { width: 44px; height: 44px; border-radius: 11px; border: 1px solid var(--border-strong); flex-shrink: 0; }
+    .umbra-left h2 { font-size: 16.5px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+    .umbra-left p { font-size: 13.8px; color: var(--muted); }
+    .umbra-cta { width: auto; padding: 10px 18px; background: rgba(129, 140, 248, 0.18); border: 1px solid rgba(129, 140, 248, 0.42); color: #e0e7ff; }
+    .umbra-cta:hover { background: rgba(129, 140, 248, 0.28); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 26px 0 38px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      font-size: 13.5px; color: var(--dim);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: #fff; }
+
+    @media (max-width: 860px) {
+      .studio { grid-template-columns: 1fr; }
+      .preview-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      header { height: auto; padding: 14px 0; flex-direction: column; align-items: flex-start; gap: 10px; }
+      nav { gap: 16px; flex-wrap: wrap; font-size: 13px; }
+      main { padding: 36px 0 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true"></div>
+  <div class="bg-dots" aria-hidden="true"></div>
+
+  <div class="topbar">
+    <div class="wrap">
+      <header>
+        <div class="brand-group">
+          <a class="brand" href="/">
+            <img src="/assets/apm-labs-logo.png" alt="APM Labs" />
+            <span>APM LABS</span>
+          </a>
+          <span class="nav-sep">/</span>
+          <a class="nav-crumb" href="/tools/dark-mode-logo/">Dark Mode Logo Fixer</a>
+        </div>
+        <nav>
+          <a href="/umbramail/">UmbraMail</a>
+          <a href="https://ghostkey.apmlabs.dev/">GhostKey</a>
+          <a href="/contact/">Feedback</a>
+        </nav>
+      </header>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <main>
+      <section class="hero">
+        <div class="kicker">FREE IN-BROWSER TOOL &middot; 100% LOCAL CANVAS &middot; 0 UPLOADS</div>
+        <h1>Dark Mode Logo Halo Fixer</h1>
+        <p>Drop a black transparent PNG logo to add a clean white halo that blends invisibly on Light Mode and pops cleanly in Gmail iOS, Outlook &amp; Apple Mail Dark Mode.</p>
+      </section>
+
+      <div class="studio">
+        <!-- Controls Panel -->
+        <aside class="panel">
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload PNG logo">
+            <strong>Drop PNG / SVG logo here</strong>
+            <span>or click to choose a file</span>
+            <input id="file-input" type="file" accept="image/png,image/svg+xml,image/webp" hidden />
+            <div class="sample-row">
+              <button type="button" id="load-sample" class="sample-btn">Reset to Sample Logo</button>
+            </div>
+          </div>
+
+          <div class="ctrl">
+            <div class="ctrl-head"><span>Fix Style</span></div>
+            <div class="mode-pills" id="mode-pills">
+              <button type="button" class="mode-btn active" data-mode="halo">Halo</button>
+              <button type="button" class="mode-btn" data-mode="pill">Safe Pill</button>
+              <button type="button" class="mode-btn" data-mode="invert">White</button>
+            </div>
+          </div>
+
+          <div class="ctrl" id="tone-wrap">
+            <div class="ctrl-head"><span>Halo / Pill Tone</span></div>
+            <div class="tone-pills" id="tone-pills">
+              <button type="button" class="mode-btn active" data-tone="#ffffff">White (#fff)</button>
+              <button type="button" class="mode-btn" data-tone="#111111">Dark (#111)</button>
+            </div>
+          </div>
+
+          <div class="ctrl" id="radius-wrap">
+            <div class="ctrl-head">
+              <span>Halo Radius</span>
+              <span class="ctrl-val" id="radius-val">3px</span>
+            </div>
+            <input id="radius" type="range" min="1" max="12" step="1" value="3" />
+          </div>
+
+          <div class="ctrl" id="opacity-wrap">
+            <div class="ctrl-head">
+              <span>Opacity</span>
+              <span class="ctrl-val" id="opacity-val">95%</span>
+            </div>
+            <input id="opacity" type="range" min="20" max="100" step="5" value="95" />
+          </div>
+
+          <div class="export-stack">
+            <button type="button" id="download-btn" class="btn btn-primary">Download Fixed PNG &darr;</button>
+            <button type="button" id="copy-btn" class="btn btn-ghost">Copy PNG to Clipboard</button>
+          </div>
+        </aside>
+
+        <!-- Live Dual Preview -->
+        <section>
+          <div class="preview-grid">
+            <div class="stage-card">
+              <div class="stage-head">
+                <span class="tag-dark">AFTER &middot; GMAIL iOS DARK</span>
+                <span>#181818</span>
+              </div>
+              <div class="stage-box dark-bg">
+                <canvas id="out-dark"></canvas>
+              </div>
+            </div>
+
+            <div class="stage-card">
+              <div class="stage-head">
+                <span class="tag-light">LIGHT MODE CHECK</span>
+                <span>#ffffff</span>
+              </div>
+              <div class="stage-box light-bg">
+                <canvas id="out-light"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-card">
+            <div class="compare-head">
+              <span>BEFORE (ORIGINAL ON #181818 DARK MODE)</span>
+              <span id="file-meta">sample-nordic-labs.png</span>
+            </div>
+            <div class="compare-box">
+              <canvas id="orig-dark"></canvas>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="umbra-banner">
+        <div class="umbra-left">
+          <img src="/assets/umbramail-icon.png" alt="UmbraMail" />
+          <div>
+            <h2>Need to test full emails right inside Klaviyo, HubSpot, or Figma?</h2>
+            <p>UmbraMail simulates 6 real dark-mode inbox engines in your Chrome Side Panel, auto-fixes broken logos, and catches 102 KB Gmail clipping &amp; dead CTA links before you send.</p>
+          </div>
+        </div>
+        <a class="btn umbra-cta" href="https://chromewebstore.google.com/detail/fapmnkjinngamaaomeiofcflbmjmjkhc" target="_blank" rel="noopener">Install UmbraMail Free &rarr;</a>
+      </section>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 <a href="/">APM Labs</a> &middot; 100% client-side processing</span>
+      <div class="footer-links">
+        <a href="/umbramail/">UmbraMail</a>
+        <a href="https://ghostkey.apmlabs.dev/">GhostKey</a>
+        <a href="https://legal.apmlabs.dev/">Privacy &amp; Terms</a>
+        <a href="/contact/">Feedback</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    let sourceCanvas = null;
+    let sourceName = 'nordic-labs-logo';
+    let mode = 'halo';
+    let tone = '#ffffff';
+    let lastOutput = null;
+
+    const radiusEl = document.getElementById('radius');
+    const opacityEl = document.getElementById('opacity');
+    const radiusVal = document.getElementById('radius-val');
+    const opacityVal = document.getElementById('opacity-val');
+    const outDark = document.getElementById('out-dark');
+    const outLight = document.getElementById('out-light');
+    const origDark = document.getElementById('orig-dark');
+    const fileMeta = document.getElementById('file-meta');
+
+    function buildSampleLogo() {
+      const c = document.createElement('canvas');
+      c.width = 520;
+      c.height = 120;
+      const g = c.getContext('2d');
+      g.fillStyle = '#111111';
+      // Rounded square brand icon
+      const rx = 38, ry = 32, rw = 56, rh = 56, rr = 14;
+      g.beginPath();
+      g.moveTo(rx + rr, ry);
+      g.arcTo(rx + rw, ry, rx + rw, ry + rh, rr);
+      g.arcTo(rx + rw, ry + rh, rx, ry + rh, rr);
+      g.arcTo(rx, ry + rh, rx, ry, rr);
+      g.arcTo(rx, ry, rx + rw, ry, rr);
+      g.closePath();
+      g.fill();
+
+      g.font = '800 44px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      g.textBaseline = 'middle';
+      g.fillText('NORDIC LABS', 114, 62);
+      sourceCanvas = c;
+      sourceName = 'nordic-labs-logo';
+      fileMeta.textContent = 'sample-nordic-labs.png (520×120)';
+      renderAll();
+    }
+
+    function renderFixedCanvas() {
+      if (!sourceCanvas) return null;
+      const r = Number(radiusEl.value);
+      const op = Number(opacityEl.value) / 100;
+      const pad = mode === 'pill' ? Math.max(24, r * 3) : Math.max(16, r * 2 + 6);
+      const w = sourceCanvas.width + pad * 2;
+      const h = sourceCanvas.height + pad * 2;
+
+      const out = document.createElement('canvas');
+      out.width = w;
+      out.height = h;
+      const g = out.getContext('2d');
+
+      if (mode === 'halo') {
+        // Create solid tinted silhouette of source alpha
+        const sil = document.createElement('canvas');
+        sil.width = sourceCanvas.width;
+        sil.height = sourceCanvas.height;
+        const sg = sil.getContext('2d');
+        sg.drawImage(sourceCanvas, 0, 0);
+        sg.globalCompositeOperation = 'source-in';
+        sg.fillStyle = tone;
+        sg.fillRect(0, 0, sil.width, sil.height);
+
+        // Multi-angle crisp alpha dilation + soft outer glow
+        g.save();
+        g.globalAlpha = op;
+        const steps = 16;
+        for (let i = 0; i < steps; i++) {
+          const ang = (i / steps) * Math.PI * 2;
+          g.drawImage(sil, pad + Math.cos(ang) * r, pad + Math.sin(ang) * r);
+        }
+        g.filter = `blur(${Math.max(1, Math.round(r * 0.75))}px)`;
+        g.drawImage(sil, pad, pad);
+        g.restore();
+
+        // Draw original crisp logo on top
+        g.drawImage(sourceCanvas, pad, pad);
+      } else if (mode === 'pill') {
+        g.save();
+        g.globalAlpha = op;
+        g.fillStyle = tone;
+        const rr = Math.min(24, Math.min(w, h) / 4);
+        g.beginPath();
+        g.moveTo(rr, 0);
+        g.arcTo(w, 0, w, h, rr);
+        g.arcTo(w, h, 0, h, rr);
+        g.arcTo(0, h, 0, 0, rr);
+        g.arcTo(0, 0, w, 0, rr);
+        g.closePath();
+        g.fill();
+        g.restore();
+        g.drawImage(sourceCanvas, pad, pad);
+      } else if (mode === 'invert') {
+        g.drawImage(sourceCanvas, pad, pad);
+        g.globalCompositeOperation = 'source-in';
+        g.fillStyle = '#ffffff';
+        g.fillRect(0, 0, w, h);
+      }
+      return out;
+    }
+
+    function copyToDisplay(src, dest) {
+      dest.width = src.width;
+      dest.height = src.height;
+      const g = dest.getContext('2d');
+      g.clearRect(0, 0, dest.width, dest.height);
+      g.drawImage(src, 0, 0);
+    }
+
+    function renderAll() {
+      radiusVal.textContent = `${radiusEl.value}px`;
+      opacityVal.textContent = `${opacityEl.value}%`;
+      document.getElementById('tone-wrap').style.display = mode === 'invert' ? 'none' : 'block';
+      document.getElementById('radius-wrap').style.display = mode === 'halo' ? 'block' : 'none';
+      document.getElementById('opacity-wrap').style.display = mode === 'invert' ? 'none' : 'block';
+
+      if (!sourceCanvas) return;
+      copyToDisplay(sourceCanvas, origDark);
+      lastOutput = renderFixedCanvas();
+      if (lastOutput) {
+        copyToDisplay(lastOutput, outDark);
+        copyToDisplay(lastOutput, outLight);
+      }
+    }
+
+    function loadFile(file) {
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, 1400 / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.width * scale));
+        c.height = Math.max(1, Math.round(img.height * scale));
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        sourceCanvas = c;
+        sourceName = file.name.replace(/\.[^.]+$/, '') || 'logo';
+        fileMeta.textContent = `${file.name} (${c.width}×${c.height})`;
+        renderAll();
+      };
+      img.src = url;
+    }
+
+    const dz = document.getElementById('dropzone');
+    const fi = document.getElementById('file-input');
+    dz.addEventListener('click', (e) => { if (e.target.id !== 'load-sample') fi.click(); });
+    dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('drag'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+    dz.addEventListener('drop', (e) => { e.preventDefault(); dz.classList.remove('drag'); loadFile(e.dataTransfer.files[0]); });
+    fi.addEventListener('change', (e) => loadFile(e.target.files[0]));
+    document.getElementById('load-sample').addEventListener('click', (e) => { e.stopPropagation(); buildSampleLogo(); });
+
+    document.querySelectorAll('#mode-pills .mode-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#mode-pills .mode-btn').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        mode = b.dataset.mode;
+        renderAll();
+      });
+    });
+    document.querySelectorAll('#tone-pills .mode-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#tone-pills .mode-btn').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        tone = b.dataset.tone;
+        renderAll();
+      });
+    });
+
+    radiusEl.addEventListener('input', renderAll);
+    opacityEl.addEventListener('input', renderAll);
+
+    document.getElementById('download-btn').addEventListener('click', () => {
+      if (!lastOutput) return;
+      const a = document.createElement('a');
+      a.download = `${sourceName}-${mode}-fixed.png`;
+      a.href = lastOutput.toDataURL('image/png');
+      a.click();
+    });
+
+    const copyBtn = document.getElementById('copy-btn');
+    copyBtn.addEventListener('click', () => {
+      if (!lastOutput) return;
+      lastOutput.toBlob(async (blob) => {
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          copyBtn.textContent = 'Copied PNG!';
+          copyBtn.classList.add('ok');
+          setTimeout(() => { copyBtn.textContent = 'Copy PNG to Clipboard'; copyBtn.classList.remove('ok'); }, 1600);
+        } catch {
+          copyBtn.textContent = 'Use Download PNG above';
+          setTimeout(() => { copyBtn.textContent = 'Copy PNG to Clipboard'; }, 1800);
+        }
+      }, 'image/png');
+    });
+
+    document.fonts.ready.then(buildSampleLogo);
+  </script>
+</body>
+</html>
