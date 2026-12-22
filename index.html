@@ -54,10 +54,10 @@
   <style>
     .free { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 32px; } .free a { color: var(--body); text-decoration: none; } .free h3 { margin: 20px 0 6px; font-size: 24px; } .free a:hover h3 { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 5px; }
     .pic { height: 190px; border-radius: 16px; background: #181818; display: flex; align-items: center; justify-content: center; } .logos { display: grid; grid-template-columns: 1fr 1fr; } .logos span { padding: 0 20px; } .crowd { background: #2a1608; } .crowd svg { width: 20%; max-width: 112px; border-radius: 50%; margin: 0 -5px; border: 4px solid #2a1608; }
-    .home-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 24px 64px; align-items: end; padding: 60px 0 48px; }
+    .home-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 24px 64px; align-items: end; padding: 40px 0 40px; }
     .home-head .lead { margin: 0 0 8px; }
     .products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 40px; }
-    .products article { display: flex; flex-direction: column; } .products h2 { margin-top: 28px; } .products h2 a { color: inherit; text-decoration: none; } .products p { margin-top: 12px; max-width: 32em; } .products .row { margin-top: 24px; }
+    .products article { display: flex; flex-direction: column; } .products h2 { margin-top: 0; } .products .win { margin-top: 28px; } .products h2 a { color: inherit; text-decoration: none; } .products p { margin-top: 12px; max-width: 32em; } .products .row + .win + .note { margin-top: 16px; } .products .row { margin-top: 24px; }
     .products .win { height: 392px; display: flex; flex-direction: column; } .products .split, .products .env { flex: 1; } .products .mail { height: 100%; padding: 60px 20px 0; } .products .mail strong { margin-top: 18px; } .products .mail em { margin-top: 14px; }
     .products .stage { flex: 1; } .products .faces svg { width: 100%; } .products .call .stage { grid-template-columns: minmax(0, 1fr) 62px; } .products .win-bot { padding: 8px 18px; }
     @media (max-width: 960px) { .home-head, .products, .free { grid-template-columns: minmax(0, 1fr); } .home-head { padding: 28px 0 40px; } }
@@ -87,6 +87,9 @@
 
       <section class="products" id="products" aria-label="Products">
         <article class="gk">
+          <h2><a href="https://ghostkey.apmlabs.dev/">GhostKey</a></h2>
+          <p>For developers who share their screen. It covers the API keys in your code editor during calls, and masks the ones you paste into Slack or an AI chat.</p>
+          <div class="row"><a class="btn" href="https://ghostkey.apmlabs.dev/">Get GhostKey</a><a class="btn quiet" href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">All downloads</a></div>
           <div class="win call">
             <div class="stage" style="padding-top:10px">
               <div class="env">
@@ -101,13 +104,13 @@
             </div>
             <div class="win-bot"><label class="switch"><input type="checkbox" checked /><span>GhostKey is <span class="on">on</span><span class="off">off</span></span></label><span>What the call sees</span></div>
           </div>
-          <h2><a href="https://ghostkey.apmlabs.dev/">GhostKey</a></h2>
-          <p>For developers who share their screen. It covers the API keys in your code editor during calls, and masks the ones you paste into Slack or an AI chat.</p>
           <p class="note">Windows, with early builds for macOS and Linux. Free for 14 days, then $15 once or a smaller free version.</p>
-          <div class="row"><a class="btn" href="https://ghostkey.apmlabs.dev/">Get GhostKey</a><a class="btn quiet" href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">All downloads</a></div>
         </article>
 
         <article>
+          <h2><a href="/umbramail/">UmbraMail</a></h2>
+          <p>For people who send email campaigns. It shows your email the way dark mode inboxes may show it, finds logos that disappear, and repairs them.</p>
+          <div class="row"><a class="btn" href="https://chromewebstore.google.com/detail/fapmnkjinngamaaomeiofcflbmjmjkhc" target="_blank" rel="noopener">Add to Chrome, free</a><a class="btn quiet" href="/umbramail/">See how it works</a></div>
           <div class="win">
             <div class="split">
               <div class="mail"><svg class="logo" viewBox="0 0 284 44" role="img" aria-label="Nordic Labs logo"><g><rect x="3" y="3" width="38" height="38" rx="9"/><text x="54" y="33" font-size="31" font-weight="800" textLength="226" lengthAdjust="spacingAndGlyphs">NORDIC LABS</text></g></svg><strong>Early access is open until Sunday</strong>Your member price is already in the cart.<br /><em>Shop now</em></div>
@@ -118,10 +121,7 @@
             </div>
             <div class="win-bot"><label class="switch"><input type="checkbox" /><span>Repair the logo</span></label><span>Drag to compare</span></div>
           </div>
-          <h2><a href="/umbramail/">UmbraMail</a></h2>
-          <p>For people who send email campaigns. It shows your email the way dark mode inboxes may show it, finds logos that disappear, and repairs them.</p>
           <p class="note">A Chrome extension. Free, no account, and your emails are not uploaded.</p>
-          <div class="row"><a class="btn" href="https://chromewebstore.google.com/detail/fapmnkjinngamaaomeiofcflbmjmjkhc" target="_blank" rel="noopener">Add to Chrome, free</a><a class="btn quiet" href="/umbramail/">See how it works</a></div>
         </article>
       </section>
 
