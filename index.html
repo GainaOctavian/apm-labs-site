@@ -57,11 +57,11 @@
   <style>
     .free { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 32px; } .free a { color: var(--body); text-decoration: none; } .free h3 { margin: 20px 0 6px; font-size: 24px; } .free a:hover h3 { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 5px; }
     .pic { height: 190px; border-radius: 16px; background: #181818; display: flex; align-items: center; justify-content: center; } .logos { display: grid; grid-template-columns: 1fr 1fr; } .logos span { padding: 0 20px; } .crowd { background: #2a1608; } .crowd svg { width: 20%; max-width: 112px; border-radius: 50%; margin: 0 -5px; border: 4px solid #2a1608; }
-    .home-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 24px 64px; align-items: end; padding: 24px 0 28px; }
+    .home-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 24px 64px; align-items: end; padding: 24px 0 32px; }
     .home-head .lead { margin: 0 0 8px; }
     .products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 40px; }
     .products article { display: flex; flex-direction: column; } .products h2 { margin-top: 0; } .products .win { margin-top: 28px; } .products h2 a { color: inherit; text-decoration: none; } .products p { margin-top: 12px; max-width: 32em; } .products .row + .win + .note { margin-top: 16px; } .products .row { margin-top: 24px; }
-    .products .win { height: 368px; display: flex; flex-direction: column; } .products .split, .products .env { flex: 1; } .products .mail { height: 100%; padding: 52px 20px 0; } .products .mail strong { margin-top: 18px; } .products .mail em { margin-top: 14px; }
+    .products { border-top: 1px solid var(--line); padding-top: 36px; } .products .win { height: 360px; display: flex; flex-direction: column; } .products .split, .products .env { flex: 1; } .products .mail { height: 100%; padding: 42px 20px 0; } .products .mail strong { margin-top: 18px; } .products .mail em { margin-top: 14px; }
     .products .stage { flex: 1; } .products .faces svg { width: 100%; } .products .call .stage { grid-template-columns: minmax(0, 1fr) 62px; } .products .win-bot { padding: 8px 18px; }
     @media (max-width: 960px) { .home-head, .products, .free { grid-template-columns: minmax(0, 1fr); } .home-head { padding: 28px 0 40px; } }
     @media (max-width: 600px) { .products .call { height: auto; } .products .call .stage { grid-template-columns: minmax(0, 1fr); } }
@@ -98,7 +98,7 @@
               <div class="env">
                 <div class="tabbar"><span>.env.production</span></div>
                 <div data-n="1"><span><i>NODE_ENV</i>=production</span></div>
-                <div data-n="2"><span><i>STRIPE_SECRET_KEY</i>=<s class="on mask">{{STRIPE_KEY_1}}</s><s class="off key">sk_live_51NxYzQ9a…</s></span></div>
+                <div data-n="2"><span><i>STRIPE_KEY</i>=<s class="on mask">{{STRIPE_KEY_1}}</s><s class="off key">sk_live_51NxYzQ9a…</s></span></div>
                 <div data-n="3"><span><i>OPENAI_API_KEY</i>=<s class="on mask">{{OPENAI_KEY_1}}</s><s class="off key">sk-proj-8vQpR2mT…</s></span></div>
                 <div data-n="4"><span><i>PORT</i>=4000</span></div>
               </div>
@@ -107,7 +107,7 @@
             </div>
             <div class="win-bot"><label class="switch"><input type="checkbox" checked /><span>GhostKey is <span class="on">on</span><span class="off">off</span></span></label><span>What the call sees</span></div>
           </div>
-          <p class="note">Windows, with early builds for macOS and Linux. Free for 14 days, then $15 once or a smaller free version. The Windows file is not signed yet, so Windows may show a warning: choose &ldquo;More info&rdquo;, then &ldquo;Run anyway&rdquo;. <a href="https://ghostkey.apmlabs.dev/#windows-warning">See the steps</a></p>
+          <p class="note">Windows, with early builds for macOS and Linux. Free for 14 days, then $15 once, or keep a smaller free version. The Windows file is not signed yet, so Windows may show a warning: choose &ldquo;More info&rdquo;, then &ldquo;Run anyway&rdquo;. <a href="https://ghostkey.apmlabs.dev/#windows-warning">See the steps</a></p>
         </article>
 
         <article>
@@ -142,7 +142,7 @@
         <div class="facts">
           <div><h3>They work without us</h3><p>The apps run on your computer and have no telemetry. Paid licenses are checked offline, so nothing stops working if our servers do.</p></div>
           <div><h3>You can check</h3><p>Every GhostKey release has public SHA-256 checksums, a VirusTotal scan, and a command that shows it has no network code.</p></div>
-          <div><h3>You pay once</h3><p>The core stays free where possible. Pro is a single payment, never a subscription.</p></div>
+          <div><h3>You pay once</h3><p>UmbraMail is free. GhostKey keeps a free version after the trial, and Pro is a single payment, not a subscription.</p></div>
         </div>
       </section>
     </main>
