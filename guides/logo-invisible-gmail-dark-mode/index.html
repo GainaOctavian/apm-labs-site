@@ -45,6 +45,7 @@
   <style>
     .answer { border-left: 4px solid var(--fill); padding-left: 22px; color: var(--text); font-size: 19px; } .demo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0; } .demo .mail { border: 1px solid var(--line-strong); border-radius: 12px; padding: 36px 16px; } figcaption { font-size: 15px; color: var(--muted); margin-top: 8px; } .sources { font-size: 16px; }
     .try { margin: 40px 0; padding: 26px 28px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; } .try h2 { margin: 0 0 8px; font-size: 24px; } .try .row { margin-top: 18px; }
+    .map { margin: 8px 0 24px; font-size: 16px; --label: 150px; } .risk { color: #ffb4a8; font-weight: 650; }
     @media (max-width: 600px) { .demo { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -68,6 +69,11 @@
       <h1>Why is my email logo invisible in Gmail dark mode?</h1>
       <p class="note">A practical guide for email marketers. Updated 22 December 2026.</p>
 
+      <div class="answer">
+        <p><strong>Short answer:</strong> in dark mode, Gmail&rsquo;s mobile app can turn your white email background dark, but it generally does not repaint the pixels inside your logo image. A black or navy logo on a transparent PNG is then dark artwork on a dark background.</p>
+        <p><strong>Safest fix:</strong> change the file itself. Add a thin light outline around the logo, or put it on its own solid light shape. A CSS logo swap alone will not help in Gmail, because Gmail ignores the dark mode media query.</p>
+      </div>
+
       <nav class="toc" aria-label="On this page">
         <b>On this page</b>
         <a href="#fix-yours-now">Fix yours now</a>
@@ -78,11 +84,6 @@
         <a href="#free-tools">Free tools</a>
         <a href="#sources">Sources</a>
       </nav>
-
-      <div class="answer">
-        <p><strong>Short answer:</strong> in dark mode, Gmail&rsquo;s mobile app can turn your white email background dark, but it generally does not repaint the pixels inside your logo image. A black or navy logo on a transparent PNG is then dark artwork on a dark background.</p>
-        <p><strong>Safest fix:</strong> change the file itself. Add a thin light outline around the logo, or put it on its own solid light shape. A CSS logo swap alone will not help in Gmail, because Gmail ignores the dark mode media query.</p>
-      </div>
 
       <div class="demo">
         <figure><div class="mail dark"><svg class="logo" viewBox="0 0 284 44" role="img" aria-label="Nordic Labs logo"><g><rect x="3" y="3" width="38" height="38" rx="9"/><text x="54" y="33" font-size="31" font-weight="800" textLength="226" lengthAdjust="spacingAndGlyphs">NORDIC LABS</text></g></svg></div><figcaption>Before: a #111111 logo on #181818</figcaption></figure>
@@ -97,6 +98,17 @@
 
       <h2 id="why-it-happens-client-by-client">Why it happens, client by client</h2>
       <p>There is no single &ldquo;dark mode&rdquo; for email. Each app decides which colors to rewrite, and the published descriptions do not always agree. Treat this as a map, not a guarantee.</p>
+      <table class="stack map">
+        <thead><tr><th scope="col">Email app</th><th scope="col">White background</th><th scope="col">Black logo</th><th scope="col">Your dark mode CSS</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Gmail on iPhone</th><td data-l="White background">Goes dark</td><td data-l="Black logo" class=risk>Can disappear</td><td data-l="Your CSS">Ignored</td></tr>
+          <tr><th scope="row">Gmail on Android</th><td data-l="White background">Goes dark</td><td data-l="Black logo" class=risk>Can disappear</td><td data-l="Your CSS">Ignored</td></tr>
+          <tr><th scope="row">Gmail on the web</th><td data-l="White background">Usually stays as written</td><td data-l="Black logo">Usually fine</td><td data-l="Your CSS">Ignored</td></tr>
+          <tr><th scope="row">Outlook for Windows</th><td data-l="White background">Goes dark with the Black theme</td><td data-l="Black logo" class=risk>Can disappear</td><td data-l="Your CSS">Does not work</td></tr>
+          <tr><th scope="row">Outlook.com, new Outlook</th><td data-l="White background">Adjusted where needed</td><td data-l="Black logo" class=risk>Can disappear</td><td data-l="Your CSS">Works, with its own rules</td></tr>
+          <tr><th scope="row">Apple Mail</th><td data-l="White background">Depends on the email</td><td data-l="Black logo">Depends on the email</td><td data-l="Your CSS">Works</td></tr>
+        </tbody>
+      </table>
 
       <h3>Gmail app on iPhone and iPad</h3>
       <p>Usually described as the most aggressive: light backgrounds become dark, dark text becomes light, and backgrounds that were already dark can flip to light. Your <code>prefers-color-scheme</code> CSS is ignored. <a href="https://www.campaignmonitor.com/resources/guides/dark-mode-in-email/" target="_blank" rel="noopener">Campaign Monitor</a> reports that PNG, JPG and GIF files are left alone, while <a href="https://www.courier.com/blog/dark-mode-email-design" target="_blank" rel="noopener">Courier</a> warns that Gmail can apply a color filter to PNG artwork.</p>

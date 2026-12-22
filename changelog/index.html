@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <style>
     .log article { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 8px 48px; padding: 36px 0; border-top: 1px solid var(--line); }
-    .log h2 { font-size: 26px; line-height: 1.2; margin-bottom: 10px; } .when { color: var(--muted); font-size: 16px; } .when b { color: var(--accent); font-size: 18px; } .log ul { margin: 12px 0; } .links a { display: inline-block; margin-right: 20px; padding: 4px 0; }
+    .when img { border-radius: 10px; margin-bottom: 12px; } #filter { margin-top: 28px; } .page-head:has(#filter) { padding-bottom: 28px; } .log article:first-child h2 { font-size: 34px; } .log h2 { font-size: 26px; line-height: 1.2; margin-bottom: 10px; } .when { color: var(--muted); font-size: 16px; } .when b { color: var(--accent); font-size: 18px; } .log ul { margin: 12px 0; } .links a { display: inline-block; margin-right: 20px; padding: 4px 0; }
     @media (max-width: 700px) { .log article { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
@@ -31,10 +31,12 @@
     </header>
 
     <main id="main">
-      <div class="page-head"><h1>Changelog</h1><p class="lead">What changed in each release, newest first. For GhostKey, your feed reader can follow the <a href="https://github.com/apmlabsdev/GhostKey-app/releases.atom">release feed</a>.</p></div>
+      <div class="page-head"><h1>Changelog</h1><p class="lead">What changed in each release, newest first. For GhostKey, your feed reader can follow the <a href="https://github.com/apmlabsdev/GhostKey-app/releases.atom">release feed</a>. Before you open a new Windows version, see <a href="https://ghostkey.apmlabs.dev/#windows-warning">what the Windows warning means</a>.</p>
+        <div class="tabs" id="filter" role="group" aria-label="Show releases of"><button type="button" data-f="" aria-pressed="true">Everything</button><button type="button" data-f="ghostkey" aria-pressed="false">GhostKey</button><button type="button" data-f="umbramail" aria-pressed="false">UmbraMail</button></div>
+      </div>
       <div class="log">
         <article class="gk" id="ghostkey-v0.2.2">
-          <p class="when"><b>GhostKey v0.2.2</b><br /><time datetime="2026-12-22">22 December 2026</time></p>
+          <p class="when"><img src="/assets/ghostkey-icon.png" alt="" width="40" height="40" /><b>GhostKey v0.2.2</b><br /><time datetime="2026-12-22">22 December 2026</time></p>
           <div>
             <h2>GhostKey v0.2.2 adds a manual update check</h2>
             <p>A new button in Settings opens the download page in your browser. GhostKey itself still never goes online.</p>
@@ -47,7 +49,7 @@
           </div>
         </article>
         <article class="gk" id="ghostkey-v0.2.1">
-          <p class="when"><b>GhostKey v0.2.1</b><br /><time datetime="2026-12-21">21 December 2026</time></p>
+          <p class="when"><img src="/assets/ghostkey-icon.png" alt="" width="40" height="40" /><b>GhostKey v0.2.1</b><br /><time datetime="2026-12-21">21 December 2026</time></p>
           <div>
             <h2>GhostKey v0.2.1 detects Teams, Discord, and Google Meet calls</h2>
             <p>On Windows, the editor shield now turns on by itself while a call app or a browser call uses your microphone, and turns off when you leave.</p>
@@ -60,7 +62,7 @@
           </div>
         </article>
         <article id="umbramail-v0.4.0">
-          <p class="when"><b>UmbraMail v0.4.0</b><br /><time datetime="2026-12-20">20 December 2026</time></p>
+          <p class="when"><img src="/assets/umbramail-icon.png" alt="" width="40" height="40" /><b>UmbraMail v0.4.0</b><br /><time datetime="2026-12-20">20 December 2026</time></p>
           <div>
             <h2>UmbraMail v0.4.0 is on the Chrome Web Store</h2>
             <p>The first public version. It shows an email in dark mode and repairs logos that disappear, all inside your browser.</p>
@@ -73,7 +75,7 @@
           </div>
         </article>
         <article class="gk" id="ghostkey-v0.2.0">
-          <p class="when"><b>GhostKey v0.2.0</b><br /><time datetime="2026-12-20">20 December 2026</time></p>
+          <p class="when"><img src="/assets/ghostkey-icon.png" alt="" width="40" height="40" /><b>GhostKey v0.2.0</b><br /><time datetime="2026-12-20">20 December 2026</time></p>
           <div>
             <h2>GhostKey v0.2.0 comes to Windows, macOS and Linux</h2>
             <p>The first public builds for Windows, macOS (Apple Silicon and Intel) and Linux, with the editor companions included.</p>
@@ -87,7 +89,7 @@
           </div>
         </article>
         <article>
-          <p class="when"><b>Studio </b><br /><time datetime="2026-12-20">20 December 2026</time></p>
+          <p class="when"><img src="/favicon-96.png" alt="" width="40" height="40" /><b>Studio </b><br /><time datetime="2026-12-20">20 December 2026</time></p>
           <div>
             <h2>The APM Labs sites are online</h2>
             <p>The studio site, the GhostKey site and the legal pages, plus a contact form you can use without giving your name.</p>
@@ -115,5 +117,12 @@
   <!-- Cloudflare Web Analytics: cookie-free page counts. Keep off contact/ and key.html. -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3f60cbfd12bf43cea2790987ca9b02a2"}'></script>
   <script src="/assets/site.js"></script>
+  <script>
+    document.getElementById('filter').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      for (const x of e.currentTarget.children) x.setAttribute('aria-pressed', x === b);
+      for (const a of document.querySelectorAll('.log article')) a.hidden = !a.id.startsWith(b.dataset.f);
+    });
+  </script>
 </body>
 </html>

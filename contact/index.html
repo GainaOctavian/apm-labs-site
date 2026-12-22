@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <style>
     .layout { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 40px 72px; } .layout h2 { font-size: 24px; margin-bottom: 8px; } .layout aside > div { padding-bottom: 28px; margin-bottom: 28px; border-bottom: 1px solid var(--line); } .layout aside > div:last-child { border: 0; } .layout aside a { display: inline-block; padding: 4px 0; }
-    .hp { position: absolute; left: -9999px; } .field:first-child { margin-top: 0; } .status-box { margin-top: 16px; } [aria-invalid] { border-color: var(--red); } .status-box.err { color: var(--red); } .status-box.ok { color: var(--green); }
+    .hp { position: absolute; left: -9999px; } .field:first-child { margin-top: 0; } .status-box { margin-top: 16px; } [aria-invalid] { border-color: var(--red); } .status-box.err { color: var(--red); } .status-box.ok { color: var(--text); border: 2px solid var(--green); border-radius: 14px; padding: 16px 18px; }
     @media (max-width: 960px) { .layout { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
@@ -145,8 +145,8 @@
           throw new Error(data.error || 'Could not send right now.');
         }
         statusBox.textContent = email
-          ? 'Sent! Thank you — we will reply to your email if needed.'
-          : 'Sent anonymously! Thank you for helping make APM Labs tools better.';
+          ? 'Your message is sent. We answer to the email address you gave.'
+          : 'Your message is sent, without your name. We cannot answer without an email address.';
         statusBox.className = 'status-box ok';
         form.reset();
         countEl.textContent = '0 / 4000';
@@ -156,6 +156,7 @@
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = 'Send message';
+        statusBox.scrollIntoView({ block: 'center' });
       }
     });
   </script>
