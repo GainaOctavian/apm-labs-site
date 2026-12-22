@@ -65,7 +65,7 @@
     .report { grid-column: 1 / -1; margin-top: 16px; } .report h2 { font-size: 24px; margin-bottom: 6px; } .report table { min-width: 0; margin-top: 10px; } .report td.bad { color: var(--red); }
     .stages { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .stages figure { border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; } .stages figure:first-child { grid-column: 1 / -1; } .stages figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; padding: 11px 16px; font-size: 15px; color: var(--muted); background: var(--surface); } .stages figcaption b { color: var(--text); font-weight: 650; overflow-wrap: anywhere; } .stages figure > div { height: 250px; padding: 20px; display: grid; place-items: center; grid-template: minmax(0, 1fr) / minmax(0, 1fr); } .stages figure { min-width: 0; } .stages canvas { max-width: 100%; max-height: 100%; min-width: 0; min-height: 0; } .stages figure:first-child > div { height: 170px; }
     @media (max-width: 960px) { .studio { grid-template-columns: minmax(0, 1fr); gap: 0; } .studio > div:first-child { display: contents; } .studio > div:first-child > * { order: 2; } .studio #dropzone, .studio #file-error { order: 0; } .stages { order: 1; margin-top: 24px; } }
-    @media (max-width: 600px) { .stages { grid-template-columns: minmax(0, 1fr); } .stages figure > div, .stages figure:first-child > div { height: 130px; } }
+    @media (max-width: 600px) { .stages { grid-template-columns: minmax(0, 1fr); } .stages figure > div, .stages figure:first-child > div { height: 96px; } .page-head { padding: 24px 0 20px; } .drop { padding: 16px; } .stages { gap: 12px; margin-top: 16px !important; } }
   </style>
 </head>
 <body>
@@ -73,7 +73,8 @@
   <div class="wrap">
     <header class="top">
       <div class="id"><a class="brand" href="/"><img src="/favicon-96.png" alt="" width="34" height="34" />APM Labs</a></div>
-      <nav aria-label="Main">
+      <button class="menu btn quiet" type="button" popovertarget="nav">Menu</button>
+      <nav id="nav" popover aria-label="Main">
         <a href="https://ghostkey.apmlabs.dev/">GhostKey</a>
         <a href="/umbramail/">UmbraMail</a>
         <a href="/#free">Free tools</a>

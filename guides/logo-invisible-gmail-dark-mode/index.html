@@ -53,7 +53,8 @@
   <div class="wrap">
     <header class="top">
       <div class="id"><a class="brand" href="/"><img src="/favicon-96.png" alt="" width="34" height="34" />APM Labs</a></div>
-      <nav aria-label="Main">
+      <button class="menu btn quiet" type="button" popovertarget="nav">Menu</button>
+      <nav id="nav" popover aria-label="Main">
         <a href="https://ghostkey.apmlabs.dev/">GhostKey</a>
         <a href="/umbramail/">UmbraMail</a>
         <a href="/#free">Free tools</a>
@@ -67,6 +68,17 @@
       <h1>Why is my email logo invisible in Gmail dark mode?</h1>
       <p class="note">A practical guide for email marketers. Updated 22 December 2026.</p>
 
+      <nav class="toc" aria-label="On this page">
+        <b>On this page</b>
+        <a href="#fix-yours-now">Fix yours now</a>
+        <a href="#why-it-happens-client-by-client">Why it happens, client by client</a>
+        <a href="#how-to-check-your-logo">How to check your logo</a>
+        <a href="#four-ways-to-fix-it">Four ways to fix it</a>
+        <a href="#checklist">Checklist</a>
+        <a href="#free-tools">Free tools</a>
+        <a href="#sources">Sources</a>
+      </nav>
+
       <div class="answer">
         <p><strong>Short answer:</strong> in dark mode, Gmail&rsquo;s mobile app can turn your white email background dark, but it generally does not repaint the pixels inside your logo image. A black or navy logo on a transparent PNG is then dark artwork on a dark background.</p>
         <p><strong>Safest fix:</strong> change the file itself. Add a thin light outline around the logo, or put it on its own solid light shape. A CSS logo swap alone will not help in Gmail, because Gmail ignores the dark mode media query.</p>
@@ -78,12 +90,12 @@
       </div>
 
       <div class="try">
-        <h2>Fix yours now</h2>
+        <h2 id="fix-yours-now">Fix yours now</h2>
         <p style="margin:0">Drop your logo in the free fixer, check it on light and dark, download the PNG. Nothing is uploaded.</p>
         <div class="row"><a class="btn" href="/tools/dark-mode-logo/">Open the logo fixer</a></div>
       </div>
 
-      <h2>Why it happens, client by client</h2>
+      <h2 id="why-it-happens-client-by-client">Why it happens, client by client</h2>
       <p>There is no single &ldquo;dark mode&rdquo; for email. Each app decides which colors to rewrite, and the published descriptions do not always agree. Treat this as a map, not a guarantee.</p>
 
       <h3>Gmail app on iPhone and iPad</h3>
@@ -104,7 +116,7 @@
       <h3>Apple Mail on iPhone, iPad and Mac</h3>
       <p>Apple Mail supports <code>prefers-color-scheme</code>. Whether it changes colors by itself depends on the email: simple messages, or ones with transparent or plain white backgrounds, can be darkened automatically, while designed emails with their own backgrounds often stay as written. Declaring <code>color-scheme: light dark</code> <a href="https://webkit.org/blog/8840/dark-mode-support-in-webkit/" target="_blank" rel="noopener">tells Mail that you handle dark mode yourself</a>, so then supply the dark styles too.</p>
 
-      <h2>How to check your logo</h2>
+      <h2 id="how-to-check-your-logo">How to check your logo</h2>
       <ol>
         <li>Open the logo file over a <code>#181818</code> square and over pure black. If parts disappear, assume some readers will not see them.</li>
         <li>Send a real test to the Gmail app on an iPhone and on an Android phone, with the phone set to dark theme.</li>
@@ -113,7 +125,7 @@
       </ol>
       <p>Preview tools and simulators, ours included, are approximations. A real device is the final check.</p>
 
-      <h2>Four ways to fix it</h2>
+      <h2 id="four-ways-to-fix-it">Four ways to fix it</h2>
 
       <h3>1. Add a light outline or halo to the PNG</h3>
       <p><strong>Use it when</strong> the logo is dark, one or two colors, and you want one file that works everywhere without code.</p>
@@ -151,7 +163,7 @@
 &lt;!--&lt;![endif]--&gt;</code></pre>
       <p><strong>Drawbacks:</strong> Gmail will keep showing the default logo, so the default must be safe on a dark background by itself (combine with fix 1, 2 or 3). The <code>data-ogsc</code> rules only match inside an element whose text color Outlook.com has changed. The conditional comment keeps the second logo out of classic Outlook. Some editors strip <code>&lt;style&gt;</code> blocks or comments, so test the sent email.</p>
 
-      <h2>Checklist</h2>
+      <h2 id="checklist">Checklist</h2>
       <ul>
         <li>The default logo is readable on white and on <code>#181818</code>.</li>
         <li>It is a PNG with the intended transparency, not a JPG with an accidental white box.</li>
@@ -160,13 +172,13 @@
         <li>You tested on real phones in both light and dark mode.</li>
       </ul>
 
-      <h2>Free tools</h2>
+      <h2 id="free-tools">Free tools</h2>
       <ul>
         <li><a href="/tools/dark-mode-logo/">Dark Mode Logo Fixer</a>: add a halo or a pill to your logo in the browser. Nothing is uploaded.</li>
         <li><a href="/umbramail/">UmbraMail</a>: a free Chrome extension that simulates dark mode email clients and flags logos that may vanish.</li>
       </ul>
 
-      <h2>Sources</h2>
+      <h2 id="sources">Sources</h2>
       <p>Checked on 22 December 2026. Email apps change without notice.</p>
       <ul class="sources">
         <li><a href="https://www.litmus.com/blog/the-ultimate-guide-to-dark-mode-for-email-marketers" target="_blank" rel="noopener">Litmus: the ultimate guide to dark mode for email marketers</a></li>
@@ -199,5 +211,6 @@
   </div>
   <!-- Cloudflare Web Analytics: cookie-free page counts. Keep off contact/ and key.html. -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3f60cbfd12bf43cea2790987ca9b02a2"}'></script>
+  <script src="/assets/site.js"></script>
 </body>
 </html>
