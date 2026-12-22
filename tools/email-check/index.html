@@ -3,13 +3,21 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- Preview page: not linked and not in the sitemap. To launch it, remove noindex, link it and add it to sitemap.xml. -->
-  <meta name="robots" content="noindex" />
-  <title>Will Gmail Clip My Email? Free Size and Link Check | APM Labs</title>
+  <title>Email Size Checker: Will Gmail Clip Your Email? | APM Labs</title>
   <meta name="description" content="Paste your email HTML and see if Gmail will clip it at 102 KB, what makes it big, and which links and images need a fix. Free, in your browser." />
   <meta name="theme-color" content="#09090b" />
   <link rel="canonical" href="https://apmlabs.dev/tools/email-check/" />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <meta property="og:site_name" content="APM Labs" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://apmlabs.dev/tools/email-check/" />
+  <meta property="og:title" content="Email Size Checker: Will Gmail Clip Your Email?" />
+  <meta property="og:description" content="Paste your email HTML and see if Gmail will clip it at 102 KB, and what makes it big. Free, in your browser." />
+  <meta property="og:image" content="https://apmlabs.dev/assets/og-umbramail.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebApplication", "name": "Email Size Checker", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "url": "https://apmlabs.dev/tools/email-check/", "description": "Checks the size of an email's HTML against Gmail's clipping limit of about 102 KB, and finds broken links and images without alt text.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "APM Labs", "url": "https://apmlabs.dev/"}}
+  </script>
   <link rel="preload" href="/assets/onest.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/site.css" />
   <style>
@@ -56,6 +64,16 @@
         </div>
       </div>
 
+      <section class="block">
+        <h2>About Gmail clipping</h2>
+        <div class="facts">
+          <div><h3>What happens</h3><p>Gmail shows the first part of a long email, then &ldquo;[Message clipped]&rdquo; and a link to the rest. Your footer and the unsubscribe link are often in the hidden part.</p></div>
+          <div><h3>What counts</h3><p>Only the HTML code. Pictures that you link to do not count, however large they are. The limit is about 102 KB, so stay well under it.</p></div>
+          <div><h3>How to make it smaller</h3><p>Remove comments, extra spaces and styles that you do not use. Repeat fewer blocks, and link to the full list on your site. Do not paste text from Word, because it brings a lot of hidden code.</p></div>
+          <div><h3>Why your test was fine</h3><p>Your email service adds tracking to the links when it sends, so the real email is larger than the code you pasted. Check a sent copy too: in Gmail, open the three-dot menu and choose Show original.</p></div>
+        </div>
+      </section>
+
       <section class="block pair">
         <div><h2>Check it before every send</h2><p class="lead">UmbraMail does these checks next to your email editor, and shows the email as five email apps may show it.</p><div class="row"><a class="btn" href="https://chromewebstore.google.com/detail/fapmnkjinngamaaomeiofcflbmjmjkhc" target="_blank" rel="noopener">Add to Chrome, free</a><a class="btn quiet" href="/umbramail/">See how it works</a></div></div>
         <div class="win"><div class="split">
@@ -74,7 +92,9 @@
         <a href="https://ghostkey.apmlabs.dev/">GhostKey</a>
         <a href="/umbramail/">UmbraMail</a>
         <a href="/tools/dark-mode-logo/">Logo fixer</a>
+        <a href="/tools/email-check/">Email size check</a>
         <a href="/guides/logo-invisible-gmail-dark-mode/">Dark mode logo guide</a>
+        <a href="/guides/outlook-dark-mode-email-background/">Outlook dark mode guide</a>
         <a href="/changelog/">Changelog</a>
         <a href="https://legal.apmlabs.dev/">Privacy and terms</a>
         <a href="/contact/">Contact</a>

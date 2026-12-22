@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Free Dark Mode Logo Fixer — Add White Halo to PNGs | APM Labs</title>
-  <meta name="description" content="Fix black transparent PNG logos that disappear in Gmail &amp; Outlook Dark Mode. Add a clean local white halo in 1 click — 100% in-browser, zero uploads." />
+  <title>Add a White Outline to a Logo (PNG), Free Dark Mode Fixer | APM Labs</title>
+  <meta name="description" content="Add a white outline to a dark PNG logo, so it stays readable in Gmail and Outlook dark mode. Free, in your browser, nothing is uploaded. Shows how readable it is." />
   <meta name="theme-color" content="#09090b" />
   <link rel="canonical" href="https://apmlabs.dev/tools/dark-mode-logo/" />
   <link rel="shortcut icon" href="/favicon.ico" />
@@ -106,7 +106,7 @@
           <figure><figcaption><b>After, light</b><span>#ffffff</span></figcaption><div style="background:#fff"><canvas id="out-light" role="img" aria-label="The fixed logo on a white background"></canvas></div></figure>
           <div class="row take"><button type="button" id="download-btn" class="btn">Download PNG</button><button type="button" id="copy-btn" class="btn quiet">Copy PNG</button></div>
           <p class="note" id="saved" role="status" hidden></p>
-          <div class="report" id="report" hidden>
+          <div class="report" id="report">
             <h2>How readable is it?</h2>
             <p class="note">The share of the logo's outline that stands out from what is next to it, at 3:1 contrast or more.</p>
             <table><thead><tr><th scope="col">Background</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody id="report-rows"></tbody></table>
@@ -132,7 +132,9 @@
         <a href="https://ghostkey.apmlabs.dev/">GhostKey</a>
         <a href="/umbramail/">UmbraMail</a>
         <a href="/tools/dark-mode-logo/">Logo fixer</a>
+        <a href="/tools/email-check/">Email size check</a>
         <a href="/guides/logo-invisible-gmail-dark-mode/">Dark mode logo guide</a>
+        <a href="/guides/outlook-dark-mode-email-background/">Outlook dark mode guide</a>
         <a href="/changelog/">Changelog</a>
         <a href="https://legal.apmlabs.dev/">Privacy and terms</a>
         <a href="/contact/">Contact</a>
@@ -267,13 +269,12 @@
       if (lastOutput) {
         copyToDisplay(lastOutput, outDark);
         copyToDisplay(lastOutput, outLight);
-        report();
+        clearTimeout(reportTimer); reportTimer = setTimeout(report, 150);
       }
     }
 
-    // Readability report. Off by default: open the page with ?report=1 to see it.
-    const reportOn = new URLSearchParams(location.search).has('report');
-    document.getElementById('report').hidden = !reportOn;
+    // Readability report, drawn a moment after the last change because it reads every pixel.
+    let reportTimer;
     const lum = (r, g, b) => { const f = (v) => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
 
     // Share of outline pixels that have 3:1 contrast within 3 pixels, once drawn on this background.
@@ -299,7 +300,6 @@
       return all ? Math.round(ok / all * 100) : 0;
     }
     function report() {
-      if (!reportOn) return;
       const pad = (lastOutput.width - sourceCanvas.width) / 2;
       document.getElementById('report-rows').replaceChildren(...[['Gmail on iPhone, dark', '#181818'], ['Outlook.com, dark', '#222222'], ['Black', '#000000'], ['White', '#ffffff']].map(([name, bg]) => {
         const tr = document.createElement('tr'), th = document.createElement('th'); th.scope = 'row'; th.textContent = name; tr.append(th);

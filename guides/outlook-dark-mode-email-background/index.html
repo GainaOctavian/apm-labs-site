@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Outlook Dark Mode: Email Background Still White, or the Wrong Color | APM Labs</title>
+  <meta name="description" content="Why an email background stays white or changes color in Outlook dark mode. How to switch it as a reader, and the CSS that fixes it when you send the email." />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="canonical" href="https://apmlabs.dev/guides/outlook-dark-mode-email-background/" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+  <link rel="apple-touch-icon" href="/favicon-192.png" />
+  <meta property="og:site_name" content="APM Labs" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://apmlabs.dev/guides/outlook-dark-mode-email-background/" />
+  <meta property="og:title" content="Outlook Dark Mode: Email Background Still White, or the Wrong Color" />
+  <meta property="og:description" content="Why an email background stays white or changes color in Outlook dark mode. How to switch it as a reader, and the CSS that fixes it when you send the email." />
+  <meta property="og:image" content="https://apmlabs.dev/assets/og-logo.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A dark logo that disappears on a dark background, next to the repaired logo" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Outlook Dark Mode: Email Background Still White, or the Wrong Color", "description": "Why an email background stays white or changes color in Outlook dark mode. How to switch it as a reader, and the CSS that fixes it when you send the email.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://apmlabs.dev/guides/outlook-dark-mode-email-background/", "image": "https://apmlabs.dev/assets/og-umbramail.png", "author": {"@type": "Organization", "name": "APM Labs", "url": "https://apmlabs.dev/"}, "publisher": {"@type": "Organization", "name": "APM Labs", "url": "https://apmlabs.dev/"}}
+</script>
+  <link rel="preload" href="/assets/onest.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <style>
+    .answer { border-left: 4px solid var(--fill); padding-left: 22px; color: var(--text); font-size: 19px; } .demo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0; } .demo .mail { border: 1px solid var(--line-strong); border-radius: 12px; padding: 36px 16px; } figcaption { font-size: 15px; color: var(--muted); margin-top: 8px; } .sources { font-size: 16px; }
+    .try { margin: 40px 0; padding: 26px 28px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; } .try h2 { margin: 0 0 8px; font-size: 24px; } .try .row { margin-top: 18px; }
+    .map { margin: 8px 0 24px; font-size: 16px; --label: 150px; } .risk { color: #ffb4a8; font-weight: 650; }
+    @media (max-width: 600px) { .demo { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="top">
+      <div class="id"><a class="brand" href="/"><img src="/favicon-96.png" alt="" width="34" height="34" />APM Labs</a></div>
+      <button class="menu btn quiet" type="button" popovertarget="nav">Menu</button>
+      <nav id="nav" popover aria-label="Main">
+        <a href="https://ghostkey.apmlabs.dev/">GhostKey</a>
+        <a href="/umbramail/">UmbraMail</a>
+        <a href="/#free">Free tools</a>
+        <a href="/changelog/" class="wide">Changelog</a>
+        <a href="/contact/" class="wide">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main" class="prose">
+      <h1>Email backgrounds in Outlook dark mode</h1>
+      <p class="lead" style="margin:0 0 16px">Outlook dark mode does two things that surprise people: some emails stay white, and others change colors that nobody asked it to change. Here is how to switch the background when you read an email, and how to control it when you send one.</p>
+
+      <nav class="toc" aria-label="On this page">
+        <b>On this page</b>
+        <a href="#reading">You are reading: the background is white, or too dark</a>
+        <a href="#sending">You are sending: Outlook changes your colors</a>
+        <a href="#classic">Classic Outlook for Windows</a>
+        <a href="#test">How to test it</a>
+      </nav>
+
+      <h2 id="reading">You are reading: the background is white, or too dark</h2>
+      <h3>New Outlook for Windows</h3>
+      <ul>
+        <li><strong>One email:</strong> use the light and dark button at the top of the reading pane. It also shows the original formatting.</li>
+        <li><strong>Every email stays white:</strong> open the View tab and check whether Light Reading Pane is selected.</li>
+        <li><strong>Everything is light:</strong> go to File, Settings, General, Appearance, and choose Dark.</li>
+      </ul>
+      <h3>Classic Outlook for Windows</h3>
+      <p>Go to File, Office Account, and set Office Theme to Black. Only the Black theme darkens the message itself. The steps are from <a href="https://support.microsoft.com/en-us/office/dark-mode-in-outlook-3e2446e0-9a7b-4189-9af9-57fb94d02ae3">Microsoft</a>.</p>
+      <h3>Still a white block?</h3>
+      <p>Then the white is probably part of the email, for example a picture with a white background. Outlook does not repaint pictures.</p>
+
+      <h2 id="sending">You are sending: Outlook changes your colors</h2>
+      <p>Outlook.com and new Outlook usually make a partial change: light backgrounds become dark, dark text becomes light, and areas that are already dark mostly stay. Pictures stay as they are. So a white box in a picture, or a dark logo with a clear background, suddenly looks wrong.</p>
+
+      <h3>1. Do not depend on exact colors</h3>
+      <p>Check that every text can be read if its background turns dark. Avoid dark text on top of a picture, because the text can change and the picture will not.</p>
+
+      <h3>2. Set your own dark colors in Outlook.com</h3>
+      <p>When Outlook.com changes a background it adds <code>data-ogsb</code> to that element, and for a text color it adds <code>data-ogsc</code>. You can use them in your CSS:</p>
+      <pre id="css"><code>&lt;style&gt;
+  /* Apple Mail and others */
+  @media (prefers-color-scheme: dark) {
+    .card { background-color: #16243a !important; }
+    .card p { color: #ffffff !important; }
+  }
+  /* Outlook.com: .card is inside an element whose color it changed */
+  [data-ogsb] .card { background-color: #16243a !important; }
+  [data-ogsc] .card p { color: #ffffff !important; }
+&lt;/style&gt;
+
+&lt;div style="background-color:#ffffff; color:#111111"&gt;
+  &lt;div class="card" style="background-color:#eef3fb"&gt;
+    &lt;p&gt;Your member price is in the cart.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <p class="row" style="margin-top:14px"><button class="btn quiet small" type="button" data-copy="css">Copy the example</button></p>
+      <p><strong>Why the outer <code>div</code>:</strong> the attribute is added to the element that changed, and the rule looks for <code>.card</code> inside it. A white outer background gives Outlook.com something to change. The method was described by <a href="https://www.hteumeuleu.com/2021/emails-react-outlook-com-dark-mode/">Hteumeuleu</a>.</p>
+      <p><strong>Drawback:</strong> Microsoft does not document these attributes, so they can change. Some email editors remove <code>&lt;style&gt;</code> blocks.</p>
+
+      <h3>3. Give logos and pictures a safe edge</h3>
+      <p>A dark logo with a clear background needs a light outline. You can <a href="/tools/dark-mode-logo/">add a white outline to a PNG here</a>, free and in your browser.</p>
+
+      <h2 id="classic">Classic Outlook for Windows</h2>
+      <p>With the Black theme, classic Outlook also changes backgrounds and text colors, but it ignores both <code>prefers-color-scheme</code> and the attributes above. You cannot give it separate dark colors in this way. Choose colors that still work after the change, and use the logo outline.</p>
+
+      <h2 id="test">How to test it</h2>
+      <ol>
+        <li>Send the email to an Outlook.com address and open it in the browser with dark mode on.</li>
+        <li>Switch the reading pane between light and dark, and look at every text, button and logo.</li>
+        <li>If your readers use classic Outlook, look at it there too, with the Black theme.</li>
+      </ol>
+      <p>To catch most problems before that, UmbraMail shows an email the way five inboxes may show it in dark mode, inside Chrome. It is a simulation, so keep the real test as the last step. UmbraMail is free, and made by APM Labs, who also wrote this page.</p>
+      <p class="row"><a class="btn" href="https://chromewebstore.google.com/detail/fapmnkjinngamaaomeiofcflbmjmjkhc" target="_blank" rel="noopener">Add to Chrome, free</a> <a class="btn quiet" href="/tools/email-check/">Check the email's size</a></p>
+      <p class="note">Checked on 22 December 2026. Related: <a href="/guides/logo-invisible-gmail-dark-mode/">why your logo is invisible in Gmail dark mode</a>.</p>
+    </main>
+
+    <footer class="foot">
+      <span>&copy; 2026 <a href="/">APM Labs</a></span>
+      <nav aria-label="More">
+        <a href="https://ghostkey.apmlabs.dev/">GhostKey</a>
+        <a href="/umbramail/">UmbraMail</a>
+        <a href="/tools/dark-mode-logo/">Logo fixer</a>
+        <a href="/tools/email-check/">Email size check</a>
+        <a href="/guides/logo-invisible-gmail-dark-mode/">Dark mode logo guide</a>
+        <a href="/guides/outlook-dark-mode-email-background/">Outlook dark mode guide</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="https://legal.apmlabs.dev/">Privacy and terms</a>
+        <a href="/contact/">Contact</a>
+        <a href="https://www.youtube.com/@APMLabs_gg" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@apm.labs" target="_blank" rel="noopener">TikTok</a>
+      </nav>
+    </footer>
+  </div>
+  <!-- Cloudflare Web Analytics: cookie-free page counts. Keep off contact/ and key.html. -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3f60cbfd12bf43cea2790987ca9b02a2"}'></script>
+  <script src="/assets/site.js"></script>
+</body>
+</html>
