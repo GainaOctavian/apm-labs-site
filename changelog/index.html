@@ -7,250 +7,108 @@
   <meta name="description" content="Public release log for APM Labs products: GhostKey and UmbraMail." />
   <link rel="canonical" href="https://apmlabs.dev/changelog/" />
   <link rel="icon" type="image/png" href="/assets/apm-labs-logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/onest.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/site.css" />
   <style>
-    :root {
-      --bg: #07080b;
-      --bg-elev: #0d0f14;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.14);
-      --text: #f4f5f7;
-      --muted: #98a0ad;
-      --dim: #666e7c;
-      --accent: #38bdf8;
-      --orange: #f97316;
-      --indigo: #818cf8;
-      --green: #34d399;
-      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg); color: var(--text); font-family: var(--sans);
-      font-size: 15px; line-height: 1.65; -webkit-font-smoothing: antialiased;
-      min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden;
-    }
-    .bg-layer {
-      position: fixed; inset: 0; pointer-events: none; z-index: -1;
-      background: radial-gradient(ellipse 68% 42% at 50% -12%, rgba(56, 189, 248, 0.1), transparent 68%);
-    }
-    .bg-dots {
-      position: fixed; inset: 0; pointer-events: none; z-index: -1;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 30%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 30%, transparent 100%);
-    }
-
-    .wrap { max-width: 920px; width: 100%; margin: 0 auto; padding: 0 24px; }
-    .topbar {
-      position: sticky; top: 0; z-index: 40;
-      border-bottom: 1px solid var(--border);
-      background: rgba(7, 8, 11, 0.8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    }
-    header { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .brand {
-      display: inline-flex; align-items: center; gap: 11px; text-decoration: none;
-      color: var(--text); font-weight: 600; font-size: 14px; letter-spacing: 0.11em; white-space: nowrap;
-    }
-    .brand img { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border-strong); display: block; }
-    nav { display: flex; align-items: center; gap: 22px; font-size: 13.5px; font-weight: 500; }
-    nav a { color: var(--muted); text-decoration: none; white-space: nowrap; transition: color 140ms ease; }
-    nav a:hover, nav a.active { color: #fff; }
-
-    main { flex: 1; padding: 64px 0 72px; }
-    .hero { margin-bottom: 48px; }
-    .kicker {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: 0.08em;
-      color: #bae6fd; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.24);
-      padding: 5px 12px; border-radius: 999px; margin-bottom: 18px;
-    }
-    h1 { font-size: clamp(32px, 4.4vw, 44px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; margin-bottom: 12px; color: #fff; }
-    .hero p { color: var(--muted); font-size: 16px; max-width: 600px; }
-
-    .timeline { display: flex; flex-direction: column; gap: 28px; }
-    .entry {
-      display: grid;
-      grid-template-columns: 150px minmax(0, 1fr);
-      gap: 24px;
-      padding-top: 28px;
-      border-top: 1px solid var(--border);
-    }
-    .entry-date {
-      font-family: var(--mono); font-size: 12.5px; color: var(--dim); padding-top: 4px;
-    }
-    .entry-card {
-      background: var(--bg-elev); border: 1px solid var(--border); border-radius: 14px; padding: 24px;
-      box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset;
-    }
-    .pill {
-      display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600;
-      padding: 3px 9px; border-radius: 999px; margin-bottom: 12px;
-    }
-    .pill-um { color: #c7d2fe; background: rgba(129, 140, 248, 0.14); border: 1px solid rgba(129, 140, 248, 0.3); }
-    .pill-gk { color: #fdba74; background: rgba(249, 115, 22, 0.14); border: 1px solid rgba(249, 115, 22, 0.32); }
-    .pill-st { color: #6ee7b7; background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.3); }
-
-    .entry-card h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: #fff; margin-bottom: 10px; }
-    .entry-card p { font-size: 14.5px; color: var(--muted); margin-bottom: 14px; }
-    .entry-card ul { margin: 0 0 16px 18px; color: #cbd5e1; font-size: 14px; }
-    .entry-card li { margin-bottom: 6px; }
-    .entry-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13.5px; font-weight: 600; }
-    .entry-links a { color: #7dd3fc; text-decoration: none; }
-    .entry-links a:hover { text-decoration: underline; }
-
-    footer {
-      border-top: 1px solid var(--border); padding: 26px 0 38px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
-      font-size: 13.5px; color: var(--dim);
-    }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
-    footer a { color: var(--muted); text-decoration: none; }
-    footer a:hover { color: #fff; }
-
-    @media (max-width: 720px) {
-      .entry { grid-template-columns: 1fr; gap: 10px; }
-    }
-    @media (max-width: 600px) {
-      header { height: auto; padding: 14px 0; flex-direction: column; align-items: flex-start; gap: 10px; }
-      nav { gap: 16px; flex-wrap: wrap; font-size: 13px; }
-      main { padding: 44px 0 56px; }
-    }
+    .log article { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 8px 48px; padding: 36px 0; border-top: 1px solid var(--line); }
+    .log h2 { font-size: 26px; line-height: 1.2; margin-bottom: 10px; } .when { color: var(--muted); font-size: 16px; } .when b { color: var(--accent); font-size: 18px; } .log ul { margin: 12px 0; } .links a { display: inline-block; margin-right: 20px; padding: 4px 0; }
+    @media (max-width: 700px) { .log article { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body>
-  <div class="bg-layer" aria-hidden="true"></div>
-  <div class="bg-dots" aria-hidden="true"></div>
-
-  <div class="topbar">
-    <div class="wrap">
-      <header>
-        <a class="brand" href="/">
-          <img src="/assets/apm-labs-logo.png" alt="APM Labs" />
-          <span>APM LABS</span>
-        </a>
-        <nav>
-          <a href="/#products">Products</a>
-          <a href="/changelog/" class="active">Changelog</a>
-          <a href="https://legal.apmlabs.dev/">Legal</a>
-          <a href="/contact/">Feedback</a>
-        </nav>
-      </header>
-    </div>
-  </div>
-
+  <a class="skip" href="#main">Skip to content</a>
   <div class="wrap">
-    <main>
-      <section class="hero">
-        <div class="kicker">SHIP LOG &middot; PUBLIC RELEASES</div>
-        <h1>Changelog</h1>
-        <p>Every major release, security verification, and studio milestone shipped by APM Labs.</p>
-      </section>
+    <header class="top">
+      <div class="id"><a class="brand" href="/"><img src="/favicon-96.png" alt="" width="34" height="34" />APM Labs</a></div>
+      <nav aria-label="Main">
+        <a href="https://ghostkey.apmlabs.dev/">GhostKey</a>
+        <a href="/umbramail/">UmbraMail</a>
+        <a href="/#free">Free tools</a>
+        <a href="/changelog/" aria-current="page">Changelog</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </header>
 
-      <div class="timeline">
-        <article class="entry">
-          <div class="entry-date">2026-12-22</div>
-          <div class="entry-card">
-            <span class="pill pill-gk">GHOSTKEY &middot; v0.2.2</span>
+    <main id="main">
+      <div class="page-head"><h1>Changelog</h1><p class="lead">What changed in each release, newest first.</p></div>
+      <div class="log">
+        <article class="gk" id="ghostkey-v0.2.2">
+          <p class="when"><b>GhostKey v0.2.2</b><br /><time datetime="2026-12-22">22 December 2026</time></p>
+          <div>
             <h2>GhostKey v0.2.2 adds a manual update check</h2>
             <p>A new button in Settings opens the download page in your browser. GhostKey itself still never goes online.</p>
-            <ul>
-              <li>The VS Code companion now tells you when the desktop app is missing</li>
-              <li>A long config path no longer pushes buttons out of the Settings window</li>
-              <li>Still 0 network DLLs linked &middot; public SHA256SUMS.txt</li>
-            </ul>
-            <div class="entry-links">
-              <a href="https://ghostkey.apmlabs.dev/">GhostKey Site &rarr;</a>
-              <a href="https://github.com/apmlabsdev/GhostKey-app/releases/tag/v0.2.2" target="_blank" rel="noopener">GitHub Release &rarr;</a>
-              <a href="https://www.virustotal.com/gui/file/17817617afb699aea273b0dd6a26094b2cfd12de9a364af8bccdfedd438437b9" target="_blank" rel="noopener">VirusTotal 0/54 &rarr;</a>
-            </div>
+            <ul class="ticks">
+          <li>The VS Code companion now tells you when the desktop app is missing</li>
+          <li>A long config path no longer pushes buttons out of the Settings window</li>
+          <li>Still 0 network DLLs linked &middot; public SHA256SUMS.txt</li>
+        </ul>
+            <p class="links"><a href="https://ghostkey.apmlabs.dev/">GhostKey Site</a> <a href="https://github.com/apmlabsdev/GhostKey-app/releases/tag/v0.2.2" target="_blank" rel="noopener">GitHub Release</a> <a href="https://www.virustotal.com/gui/file/17817617afb699aea273b0dd6a26094b2cfd12de9a364af8bccdfedd438437b9" target="_blank" rel="noopener">VirusTotal 0/54</a></p>
           </div>
         </article>
-
-        <article class="entry">
-          <div class="entry-date">2026-12-21</div>
-          <div class="entry-card">
-            <span class="pill pill-gk">GHOSTKEY &middot; v0.2.1</span>
+        <article class="gk" id="ghostkey-v0.2.1">
+          <p class="when"><b>GhostKey v0.2.1</b><br /><time datetime="2026-12-21">21 December 2026</time></p>
+          <div>
             <h2>GhostKey v0.2.1 detects Teams, Discord, and Google Meet calls</h2>
             <p>On Windows, On-Air Shield now turns on by itself while a call app or a browser call uses your microphone, and turns off when you leave.</p>
-            <ul>
-              <li>Works with Microsoft Teams, Discord, and browser calls such as Google Meet, and stays on while you are muted</li>
-              <li>If you join without a microphone, turn On-Air on with one click</li>
-              <li>Still 0 network DLLs linked &middot; public SHA256SUMS.txt</li>
-            </ul>
-            <div class="entry-links">
-              <a href="https://ghostkey.apmlabs.dev/">GhostKey Site &rarr;</a>
-              <a href="https://github.com/apmlabsdev/GhostKey-app/releases/tag/v0.2.1" target="_blank" rel="noopener">GitHub Release &rarr;</a>
-              <a href="https://www.virustotal.com/gui/file/3e35c5408c4d70c817c959f298cbbe97b8904e7fee609bc34e79d128e716fe78" target="_blank" rel="noopener">VirusTotal 0/68 &rarr;</a>
-            </div>
+            <ul class="ticks">
+          <li>Works with Microsoft Teams, Discord, and browser calls such as Google Meet, and stays on while you are muted</li>
+          <li>If you join without a microphone, turn On-Air on with one click</li>
+          <li>Still 0 network DLLs linked &middot; public SHA256SUMS.txt</li>
+        </ul>
+            <p class="links"><a href="https://ghostkey.apmlabs.dev/">GhostKey Site</a> <a href="https://github.com/apmlabsdev/GhostKey-app/releases/tag/v0.2.1" target="_blank" rel="noopener">GitHub Release</a> <a href="https://www.virustotal.com/gui/file/3e35c5408c4d70c817c959f298cbbe97b8904e7fee609bc34e79d128e716fe78" target="_blank" rel="noopener">VirusTotal 0/68</a></p>
           </div>
         </article>
-
-        <article class="entry">
-          <div class="entry-date">2026-12-20</div>
-          <div class="entry-card">
-            <span class="pill pill-um">UMBRAMAIL &middot; v0.4.0</span>
+        <article id="umbramail-v0.4.0">
+          <p class="when"><b>UmbraMail v0.4.0</b><br /><time datetime="2026-12-20">20 December 2026</time></p>
+          <div>
             <h2>UmbraMail v0.4.0 live on Chrome Web Store</h2>
             <p>First public release of our 100% local Chrome Side Panel dark-mode email QA simulator and logo auto-fixer.</p>
-            <ul>
-              <li>6 deterministic dark-mode inbox profiles (Gmail iOS/Android, Outlook Win/Web, Apple Mail, Light)</li>
-              <li>Automatic invisible-logo &amp; white-box seam detection with 1-click local Canvas fixes (Halo, Cutout, Pill, CSS)</li>
-              <li>Pre-send QA checks for Gmail 102 KB clipping, broken placeholder links, missing alt text, and full-height PDF report</li>
-            </ul>
-            <div class="entry-links">
-              <a href="/umbramail/">Product Page &rarr;</a>
-              <a href="https://chromewebstore.google.com/detail/fapmnkjinngamaaomeiofcflbmjmjkhc" target="_blank" rel="noopener">Chrome Web Store &rarr;</a>
-            </div>
+            <ul class="ticks">
+          <li>6 deterministic dark-mode inbox profiles (Gmail iOS/Android, Outlook Win/Web, Apple Mail, Light)</li>
+          <li>Automatic invisible-logo &amp; white-box seam detection with 1-click local Canvas fixes (Halo, Cutout, Pill, CSS)</li>
+          <li>Pre-send QA checks for Gmail 102 KB clipping, broken placeholder links, missing alt text, and full-height PDF report</li>
+        </ul>
+            <p class="links"><a href="/umbramail/">Product Page</a> <a href="https://chromewebstore.google.com/detail/fapmnkjinngamaaomeiofcflbmjmjkhc" target="_blank" rel="noopener">Chrome Web Store</a></p>
           </div>
         </article>
-
-        <article class="entry">
-          <div class="entry-date">2026-12-20</div>
-          <div class="entry-card">
-            <span class="pill pill-gk">GHOSTKEY &middot; v0.2.0</span>
+        <article class="gk" id="ghostkey-v0.2.0">
+          <p class="when"><b>GhostKey v0.2.0</b><br /><time datetime="2026-12-20">20 December 2026</time></p>
+          <div>
             <h2>GhostKey v0.2.0 cross-platform release &amp; offline License Vault</h2>
             <p>Native Rust desktop secret shield published for Windows, macOS (Apple Silicon &amp; Intel), and Linux with bundled IDE companions.</p>
-            <ul>
-              <li>Inline On-Air IDE masking for VS Code, Cursor, Windsurf, JetBrains, Visual Studio, and Neovim (0 bytes modified on disk)</li>
-              <li>0 network DLLs linked &middot; 0/66 clean VirusTotal scan &middot; public SHA256SUMS.txt</li>
-              <li>Official macOS Homebrew Cask tap (<code>brew install --cask apmlabsdev/tap/ghostkey</code>)</li>
-              <li>100% client-side screen-share-safe License Vault (<code>key.html</code>) for offline Ed25519 keys</li>
-            </ul>
-            <div class="entry-links">
-              <a href="https://ghostkey.apmlabs.dev/">GhostKey Site &rarr;</a>
-              <a href="https://github.com/apmlabsdev/GhostKey-app/releases/tag/v0.2.0" target="_blank" rel="noopener">GitHub Release &rarr;</a>
-              <a href="https://www.virustotal.com/gui/file/fc6b3cb19b8f777e161930c2b2b7a8c734d5a44fc4a8c5bfe4b49b1873545bff" target="_blank" rel="noopener">VirusTotal 0/66 &rarr;</a>
-            </div>
+            <ul class="ticks">
+          <li>Inline On-Air IDE masking for VS Code, Cursor, Windsurf, JetBrains, Visual Studio, and Neovim (0 bytes modified on disk)</li>
+          <li>0 network DLLs linked &middot; 0/66 clean VirusTotal scan &middot; public SHA256SUMS.txt</li>
+          <li>Official macOS Homebrew Cask tap (<code>brew install --cask apmlabsdev/tap/ghostkey</code>)</li>
+          <li>100% client-side screen-share-safe License Vault (<code>key.html</code>) for offline Ed25519 keys</li>
+        </ul>
+            <p class="links"><a href="https://ghostkey.apmlabs.dev/">GhostKey Site</a> <a href="https://github.com/apmlabsdev/GhostKey-app/releases/tag/v0.2.0" target="_blank" rel="noopener">GitHub Release</a> <a href="https://www.virustotal.com/gui/file/fc6b3cb19b8f777e161930c2b2b7a8c734d5a44fc4a8c5bfe4b49b1873545bff" target="_blank" rel="noopener">VirusTotal 0/66</a></p>
           </div>
         </article>
-
-        <article class="entry">
-          <div class="entry-date">2026-12-20</div>
-          <div class="entry-card">
-            <span class="pill pill-st">STUDIO &middot; INFRASTRUCTURE</span>
+        <article>
+          <p class="when"><b>Studio </b><br /><time datetime="2026-12-20">20 December 2026</time></p>
+          <div>
             <h2>APM Labs Studio, Legal Hub &amp; Anonymous Feedback</h2>
             <p>Unified studio web presence across <code>apmlabs.dev</code>, <code>ghostkey.apmlabs.dev</code>, and <code>legal.apmlabs.dev</code> with RFC 9116 security disclosures and zero-tracker anonymous feedback.</p>
-            <div class="entry-links">
-              <a href="/contact/">Send Feedback &rarr;</a>
-              <a href="https://legal.apmlabs.dev/">Legal Hub &rarr;</a>
-            </div>
+            <p class="links"><a href="/contact/">Send Feedback</a> <a href="https://legal.apmlabs.dev/">Legal Hub</a></p>
           </div>
         </article>
       </div>
     </main>
 
-    <footer>
-      <span>&copy; 2026 APM Labs</span>
-      <div class="footer-links">
-        <a href="/">Studio</a>
+    <footer class="foot">
+      <span>&copy; 2026 <a href="/">APM Labs</a></span>
+      <nav aria-label="More">
         <a href="https://ghostkey.apmlabs.dev/">GhostKey</a>
         <a href="/umbramail/">UmbraMail</a>
-        <a href="https://legal.apmlabs.dev/">Privacy &amp; Terms</a>
-      </div>
+        <a href="/tools/dark-mode-logo/">Logo fixer</a>
+        <a href="/guides/logo-invisible-gmail-dark-mode/">Dark mode logo guide</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="https://legal.apmlabs.dev/">Privacy and terms</a>
+        <a href="/contact/">Contact</a>
+        <a href="https://www.youtube.com/@APMLabs_gg" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@apm.labs" target="_blank" rel="noopener">TikTok</a>
+      </nav>
     </footer>
   </div>
   <!-- Cloudflare Web Analytics: cookie-free page counts. Keep off contact/ and key.html. -->

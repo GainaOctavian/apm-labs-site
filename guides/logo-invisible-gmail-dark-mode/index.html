@@ -5,15 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Why Is My Email Logo Invisible in Gmail Dark Mode? | APM Labs</title>
   <meta name="description" content="Gmail darkens your email background but not your logo file. How each email client behaves, how to check, and four fixes with their drawbacks." />
-  <meta name="theme-color" content="#07080b" />
+  <meta name="theme-color" content="#09090b" />
   <link rel="canonical" href="https://apmlabs.dev/guides/logo-invisible-gmail-dark-mode/" />
   <link rel="shortcut icon" href="/favicon.ico" />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
   <link rel="apple-touch-icon" href="/favicon-192.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <meta property="og:site_name" content="APM Labs" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://apmlabs.dev/guides/logo-invisible-gmail-dark-mode/" />
@@ -43,146 +40,47 @@
   }
 }
   </script>
+  <link rel="preload" href="/assets/onest.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/site.css" />
   <style>
-    :root {
-      --bg: #07080b;
-      --bg-elev: #0d0f14;
-      --surface: #111319;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.14);
-      --text: #f4f5f7;
-      --muted: #98a0ad;
-      --dim: #8a93a3;
-      --accent: #38bdf8;
-      --indigo: #818cf8;
-      --green: #34d399;
-      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg); color: var(--text); font-family: var(--sans);
-      font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased;
-      min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden;
-    }
-    .bg-layer {
-      position: fixed; inset: 0; pointer-events: none; z-index: -1;
-      background:
-        radial-gradient(ellipse 68% 42% at 50% -12%, rgba(56, 189, 248, 0.12), transparent 68%),
-        radial-gradient(ellipse 40% 30% at 85% 12%, rgba(129, 140, 248, 0.08), transparent 62%);
-    }
-    .bg-dots {
-      position: fixed; inset: 0; pointer-events: none; z-index: -1;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 30%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 30%, transparent 100%);
-    }
-
-    .wrap { max-width: 1060px; width: 100%; margin: 0 auto; padding: 0 24px; }
-    .topbar {
-      position: sticky; top: 0; z-index: 40;
-      border-bottom: 1px solid var(--border);
-      background: rgba(7, 8, 11, 0.8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    }
-    header { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .brand-group { display: flex; align-items: center; gap: 10px; }
-    .brand {
-      display: inline-flex; align-items: center; gap: 11px; text-decoration: none;
-      color: var(--text); font-weight: 600; font-size: 14px; letter-spacing: 0.11em; white-space: nowrap;
-    }
-    .brand img { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border-strong); display: block; }
-    .nav-sep { color: var(--dim); font-family: var(--mono); font-size: 13px; }
-    .nav-crumb { font-family: var(--mono); font-size: 12px; color: #bae6fd; text-decoration: none; white-space: nowrap; }
-    nav { display: flex; align-items: center; gap: 22px; font-size: 13.5px; font-weight: 500; }
-    nav a { color: var(--muted); text-decoration: none; white-space: nowrap; transition: color 140ms ease; }
-    nav a:hover { color: #fff; }
-
-    main { flex: 1; padding: 52px 0 64px; }
-    .hero { text-align: center; max-width: 720px; margin: 0 auto 34px; }
-    .kicker {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: 0.08em;
-      color: #6ee7b7; background: rgba(52, 211, 153, 0.08); border: 1px solid rgba(52, 211, 153, 0.24);
-      padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
-    }
-    h1 { font-size: clamp(30px, 4.4vw, 44px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; margin-bottom: 12px; color: #fff; }
-    .hero p { color: var(--muted); font-size: 16px; }
-
-    .wrap { max-width: 820px; }
-    article h2 { font-size: 22px; letter-spacing: -0.02em; line-height: 1.25; margin: 38px 0 12px; color: #fff; }
-    article h3 { font-size: 16.5px; margin: 24px 0 8px; color: #fff; }
-    article p, article ul, article ol { margin-bottom: 14px; color: #c3c9d3; }
-    article ul, article ol { padding-left: 22px; }
-    article li { margin-bottom: 6px; }
-    article a { color: #7dd3fc; }
-    article strong { color: #fff; }
-    article code, pre { font-family: var(--mono); font-size: 12.5px; }
-    article code { overflow-wrap: anywhere; }
-    pre { background: var(--bg-elev); border: 1px solid var(--border-strong); border-radius: 10px; padding: 14px; overflow-x: auto; margin-bottom: 14px; color: #dbe1ea; }
-    pre code { overflow-wrap: normal; }
-    .answer { border: 1px solid rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.07); border-radius: 12px; padding: 18px 20px; }
-    .answer p:last-child { margin-bottom: 0; }
-    .demo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0; }
-    .demo figure { border: 1px solid var(--border-strong); border-radius: 12px; overflow: hidden; }
-    .demo svg { display: block; width: 100%; height: auto; background: #181818; }
-    .demo figcaption { font-size: 12.5px; color: var(--muted); padding: 8px 12px; border-top: 1px solid var(--border); }
-    .sources li { font-size: 13.5px; }
-    footer {
-      border-top: 1px solid var(--border); padding: 26px 0 38px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
-      font-size: 13.5px; color: var(--dim);
-    }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
-    footer a { color: var(--muted); text-decoration: none; }
-    footer a:hover { color: #fff; }
-
-    @media (max-width: 600px) {
-      header { height: auto; padding: 14px 0; flex-direction: column; align-items: flex-start; gap: 10px; }
-      nav { gap: 16px; flex-wrap: wrap; font-size: 13px; }
-      main { padding: 36px 0 48px; }
-    }
-    @media (max-width: 600px) { .demo { grid-template-columns: 1fr; } .hero { text-align: left; } }
+    .answer { border-left: 4px solid var(--fill); padding-left: 22px; color: var(--text); font-size: 19px; } .demo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0; } .demo .mail { border: 1px solid var(--line-strong); border-radius: 12px; padding: 36px 16px; } figcaption { font-size: 15px; color: var(--muted); margin-top: 8px; } .sources { font-size: 16px; }
+    .try { margin: 40px 0; padding: 26px 28px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; } .try h2 { margin: 0 0 8px; font-size: 24px; } .try .row { margin-top: 18px; }
+    @media (max-width: 600px) { .demo { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <div class="bg-layer" aria-hidden="true"></div>
-  <div class="bg-dots" aria-hidden="true"></div>
-
-  <div class="topbar">
-    <div class="wrap">
-      <header>
-        <div class="brand-group">
-          <a class="brand" href="/">
-            <img src="/assets/apm-labs-logo.png" alt="APM Labs" />
-            <span>APM LABS</span>
-          </a>
-          <span class="nav-sep">/</span>
-          <a class="nav-crumb" href="/guides/logo-invisible-gmail-dark-mode/">Guide</a>
-        </div>
-        <nav>
-          <a href="/tools/dark-mode-logo/">Logo Fixer</a>
-          <a href="/umbramail/">UmbraMail</a>
-          <a href="https://ghostkey.apmlabs.dev/">GhostKey</a>
-          <a href="/contact/">Feedback</a>
-        </nav>
-      </header>
-    </div>
-  </div>
-
+  <a class="skip" href="#main">Skip to content</a>
   <div class="wrap">
-    <main>
-      <div class="hero"><h1>Why is my email logo invisible in Gmail dark mode?</h1><p>A practical guide for email marketers. Updated 22 December 2026.</p></div>
-      <article>
+    <header class="top">
+      <div class="id"><a class="brand" href="/"><img src="/favicon-96.png" alt="" width="34" height="34" />APM Labs</a></div>
+      <nav aria-label="Main">
+        <a href="https://ghostkey.apmlabs.dev/">GhostKey</a>
+        <a href="/umbramail/">UmbraMail</a>
+        <a href="/#free">Free tools</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article class="prose">
+      <h1>Why is my email logo invisible in Gmail dark mode?</h1>
+      <p class="note">A practical guide for email marketers. Updated 22 December 2026.</p>
+
       <div class="answer">
         <p><strong>Short answer:</strong> in dark mode, Gmail&rsquo;s mobile app can turn your white email background dark, but it generally does not repaint the pixels inside your logo image. A black or navy logo on a transparent PNG is then dark artwork on a dark background.</p>
         <p><strong>Safest fix:</strong> change the file itself. Add a thin light outline around the logo, or put it on its own solid light shape. A CSS logo swap alone will not help in Gmail, because Gmail ignores the dark mode media query.</p>
       </div>
 
       <div class="demo">
-        <figure><svg viewBox="0 0 320 90" role="img" aria-label="Before: black Nordic Labs wordmark, barely visible on a dark background"><g fill="#111111" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800"><rect x="38" y="27" width="36" height="36" rx="9"/><text x="86" y="56" textLength="196" lengthAdjust="spacingAndGlyphs">NORDIC LABS</text></g></svg><figcaption>Before: #111111 wordmark on #181818</figcaption></figure>
-        <figure><svg viewBox="0 0 320 90" role="img" aria-label="After: the same wordmark with a light outline, clearly readable"><g fill="#111111" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800"><rect x="38" y="27" width="36" height="36" rx="9"/><text x="86" y="56" textLength="196" lengthAdjust="spacingAndGlyphs">NORDIC LABS</text></g></svg><figcaption>After: the same wordmark with a light outline</figcaption></figure>
+        <figure><div class="mail dark"><svg class="logo" viewBox="0 0 284 44" role="img" aria-label="Nordic Labs logo"><g><rect x="3" y="3" width="38" height="38" rx="9"/><text x="54" y="33" font-size="31" font-weight="800" textLength="226" lengthAdjust="spacingAndGlyphs">NORDIC LABS</text></g></svg></div><figcaption>Before: a #111111 logo on #181818</figcaption></figure>
+        <figure><div class="mail dark fixed"><svg class="logo" viewBox="0 0 284 44" role="img" aria-label="Nordic Labs logo"><g><rect x="3" y="3" width="38" height="38" rx="9"/><text x="54" y="33" font-size="31" font-weight="800" textLength="226" lengthAdjust="spacingAndGlyphs">NORDIC LABS</text></g></svg></div><figcaption>After: the same logo with a light outline</figcaption></figure>
+      </div>
+
+      <div class="try">
+        <h2>Fix yours now</h2>
+        <p style="margin:0">Drop your logo in the free fixer, check it on light and dark, download the PNG. Nothing is uploaded.</p>
+        <div class="row"><a class="btn" href="/tools/dark-mode-logo/">Open the logo fixer</a></div>
       </div>
 
       <h2>Why it happens, client by client</h2>
@@ -281,21 +179,24 @@
         <li><a href="https://webkit.org/blog/8840/dark-mode-support-in-webkit/" target="_blank" rel="noopener">WebKit: dark mode support</a></li>
         <li><a href="https://support.omnisend.com/en/articles/10118006-dark-mode-in-emails-guide-for-omnisend-users" target="_blank" rel="noopener">Omnisend: dark mode in emails</a></li>
       </ul>
-    </article>
+      </article>
     </main>
 
-    <footer>
+    <footer class="foot">
       <span>&copy; 2026 <a href="/">APM Labs</a></span>
-      <div class="footer-links">
-        <a href="/tools/dark-mode-logo/">Logo Fixer</a>
-        <a href="/umbramail/">UmbraMail</a>
+      <nav aria-label="More">
         <a href="https://ghostkey.apmlabs.dev/">GhostKey</a>
-        <a href="https://legal.apmlabs.dev/">Privacy &amp; Terms</a>
-        <a href="/contact/">Feedback</a>
-      </div>
+        <a href="/umbramail/">UmbraMail</a>
+        <a href="/tools/dark-mode-logo/">Logo fixer</a>
+        <a href="/guides/logo-invisible-gmail-dark-mode/">Dark mode logo guide</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="https://legal.apmlabs.dev/">Privacy and terms</a>
+        <a href="/contact/">Contact</a>
+        <a href="https://www.youtube.com/@APMLabs_gg" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@apm.labs" target="_blank" rel="noopener">TikTok</a>
+      </nav>
     </footer>
   </div>
-
   <!-- Cloudflare Web Analytics: cookie-free page counts. Keep off contact/ and key.html. -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3f60cbfd12bf43cea2790987ca9b02a2"}'></script>
 </body>

@@ -5,16 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>APM Labs — Local-First Developer Tools</title>
   <meta name="description" content="Independent software studio building offline-first developer tools and Chrome extensions: GhostKey &amp; UmbraMail. Zero telemetry, verifiable builds." />
-  <meta name="theme-color" content="#07080b" />
+  <meta name="theme-color" content="#09090b" />
   <link rel="canonical" href="https://apmlabs.dev/" />
   <link rel="shortcut icon" href="/favicon.ico" />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
   <link rel="apple-touch-icon" href="/favicon-192.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <meta property="og:site_name" content="APM Labs" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://apmlabs.dev/" />
@@ -52,799 +49,114 @@
     ]
   }
   </script>
+  <link rel="preload" href="/assets/onest.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/site.css" />
   <style>
-    :root {
-      --bg: #07080b;
-      --bg-elev: #0d0f14;
-      --surface: #111319;
-      --surface-hover: #161922;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.14);
-      --text: #f4f5f7;
-      --muted: #98a0ad;
-      --dim: #666e7c;
-      --accent: #38bdf8;
-      --orange: #f97316;
-      --indigo: #818cf8;
-      --green: #34d399;
-      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      font-size: 15px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    /* Subtle architectural dot matrix + restrained top glow */
-    .bg-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -1;
-      background:
-        radial-gradient(ellipse 68% 42% at 50% -12%, rgba(56, 189, 248, 0.11), transparent 68%),
-        radial-gradient(ellipse 38% 32% at 88% 8%, rgba(249, 115, 22, 0.06), transparent 62%);
-    }
-    .bg-dots {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -1;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 30%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 30%, transparent 100%);
-    }
-
-    a { color: inherit; }
-
-    .wrap {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Sticky Glass Header */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      border-bottom: 1px solid var(--border);
-      background: rgba(7, 8, 11, 0.78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-
-    header {
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 14px;
-      letter-spacing: 0.11em;
-      color: var(--text);
-      white-space: nowrap;
-    }
-
-    .brand img {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      display: block;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--muted);
-    }
-
-    nav a {
-      text-decoration: none;
-      white-space: nowrap;
-      transition: color 150ms ease;
-    }
-
-    nav a:hover { color: var(--text); }
-
-    /* Hero 2-Column Architectural Split */
-    .hero {
-      padding: 84px 0 64px;
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: 48px;
-      align-items: center;
-    }
-
-    .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      color: #bae6fd;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 24px;
-    }
-
-    .kicker-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
-    }
-
-    h1 {
-      font-size: clamp(36px, 4.8vw, 54px);
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1.06;
-      margin-bottom: 20px;
-      color: #ffffff;
-    }
-
-    h1 .subtle {
-      background: linear-gradient(180deg, #b6becb 0%, #6b7485 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .lead {
-      font-size: 16.5px;
-      color: var(--muted);
-      max-width: 520px;
-      line-height: 1.65;
-      margin-bottom: 30px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 30px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 9px;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
-    }
-
-    .btn:hover { transform: translateY(-1px); }
-
-    .btn-primary {
-      background: #f8fafc;
-      color: #07080b;
-      box-shadow: 0 1px 0 rgba(255,255,255,0.4) inset, 0 8px 24px rgba(0,0,0,0.35);
-    }
-
-    .btn-primary:hover { background: #ffffff; }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-    }
-
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(255, 255, 255, 0.22);
-    }
-
-    .spec-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 20px;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--dim);
-    }
-
-    .spec-strip strong {
-      color: #cbd5e1;
-      font-weight: 500;
-    }
-
-    /* Studio Manifest Terminal Card */
-    .manifest {
-      background: linear-gradient(180deg, rgba(20, 23, 31, 0.92) 0%, rgba(12, 14, 19, 0.96) 100%);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 28px 64px rgba(0, 0, 0, 0.55);
-      overflow: hidden;
-    }
-
-    .manifest-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 11px 16px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.02);
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--dim);
-    }
-
-    .dots {
-      display: inline-flex;
-      gap: 6px;
-    }
-
-    .dots i {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.14);
-      display: block;
-    }
-
-    .manifest-body {
-      padding: 18px 20px;
-      font-family: var(--mono);
-      font-size: 12.5px;
-      line-height: 1.75;
-    }
-
-    .m-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 14px;
-      padding: 6px 0;
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
-    }
-
-    .m-row:last-child { border-bottom: 0; }
-    .m-key { color: var(--dim); }
-    .m-val { color: #e2e8f0; text-align: right; }
-    .m-green { color: var(--green); }
-    .m-orange { color: #fb923c; }
-    .m-cyan { color: #7dd3fc; }
-
-    /* Sections */
-    section.block { padding: 40px 0 48px; }
-
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin-bottom: 24px;
-      gap: 12px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 14px;
-    }
-
-    .section-title {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .section-sub {
-      font-size: 13px;
-      color: var(--dim);
-    }
-
-    /* Products Grid */
-    .products {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .product-card {
-      position: relative;
-      background: linear-gradient(180deg, rgba(22, 25, 34, 0.72) 0%, rgba(13, 15, 20, 0.92) 100%);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 24px;
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset;
-      transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
-    }
-
-    .product-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-strong);
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 22px 48px rgba(0, 0, 0, 0.45);
-    }
-
-    .product-card.gk {
-      border-color: rgba(249, 115, 22, 0.24);
-      background:
-        radial-gradient(ellipse 80% 50% at 10% 0%, rgba(249, 115, 22, 0.09), transparent 65%),
-        linear-gradient(180deg, rgba(22, 25, 34, 0.78) 0%, rgba(13, 15, 20, 0.96) 100%);
-    }
-
-    .product-card.gk:hover { border-color: rgba(249, 115, 22, 0.5); }
-
-    .product-card.um {
-      border-color: rgba(129, 140, 248, 0.24);
-      background:
-        radial-gradient(ellipse 80% 50% at 10% 0%, rgba(129, 140, 248, 0.09), transparent 65%),
-        linear-gradient(180deg, rgba(22, 25, 34, 0.78) 0%, rgba(13, 15, 20, 0.96) 100%);
-    }
-
-    .product-card.um:hover { border-color: rgba(129, 140, 248, 0.5); }
-
-    .card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-
-    .product-id {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
-
-    .product-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 11px;
-      border: 1px solid var(--border-strong);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #0d0f14;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .product-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .product-name {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-      color: #ffffff;
-    }
-
-    .product-sub {
-      font-size: 13px;
-      color: var(--dim);
-      margin-top: 2px;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-      color: var(--green);
-      background: rgba(52, 211, 153, 0.08);
-      border: 1px solid rgba(52, 211, 153, 0.26);
-    }
-
-    .status-pill::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-    }
-
-    .product-desc {
-      font-size: 14.5px;
-      color: var(--muted);
-      line-height: 1.65;
-      margin-bottom: 18px;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .tag {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: #cbd5e1;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid var(--border);
-      padding: 3px 9px;
-      border-radius: 6px;
-    }
-
-    .card-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-    }
-
-    .link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13.5px;
-      font-weight: 600;
-      text-decoration: none;
-      padding: 9px 15px;
-      border-radius: 8px;
-      transition: transform 140ms ease, opacity 140ms ease, background-color 140ms ease, border-color 140ms ease;
-    }
-
-    .link-btn:hover { transform: translateY(-1px); }
-
-    .link-orange {
-      background: var(--orange);
-      color: #09090b;
-    }
-
-    .link-orange:hover { opacity: 0.92; }
-
-    .link-indigo {
-      background: rgba(129, 140, 248, 0.16);
-      border: 1px solid rgba(129, 140, 248, 0.36);
-      color: #e0e7ff;
-    }
-
-    .link-indigo:hover { background: rgba(129, 140, 248, 0.25); }
-
-    .link-subtle {
-      background: transparent;
-      border: 1px solid var(--border-strong);
-      color: var(--muted);
-    }
-
-    .link-subtle:hover {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.04);
-      border-color: rgba(255, 255, 255, 0.22);
-    }
-
-    /* Principles */
-    .principles {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .principle {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 24px;
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
-    }
-
-    .principle-num {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    .principle h3 {
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      margin-bottom: 8px;
-      color: #ffffff;
-    }
-
-    .principle p {
-      font-size: 13.8px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    /* Footer */
-    footer {
-      margin-top: 32px;
-      border-top: 1px solid var(--border);
-      padding: 28px 0 44px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      font-size: 13.5px;
-      color: var(--dim);
-    }
-
-    .footer-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .footer-brand img {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    .footer-links a {
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 140ms ease;
-    }
-
-    .footer-links a:hover { color: var(--text); }
-
-    @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; padding: 56px 0 44px; gap: 32px; }
-      .products { grid-template-columns: 1fr; }
-      .principles { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 600px) {
-      header { height: auto; padding: 14px 0; flex-direction: column; align-items: flex-start; gap: 10px; }
-      nav { gap: 16px; flex-wrap: wrap; font-size: 13px; }
-      .section-head { flex-direction: column; gap: 4px; }
-    }
+    .home-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 24px 64px; align-items: end; padding: 60px 0 48px; }
+    .home-head .lead { margin: 0 0 8px; }
+    .products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 40px; }
+    .products article { display: flex; flex-direction: column; } .products h2 { margin-top: 28px; } .products h2 a { color: inherit; text-decoration: none; } .products p { margin-top: 12px; max-width: 32em; } .products .row { margin-top: 24px; }
+    .products .win { height: 356px; display: flex; flex-direction: column; } .products .split, .products .env { flex: 1; } .products .mail { height: 100%; padding: 38px 20px 0; }
+    .products .stage { flex: 1; } .products .faces svg { width: 100%; } .products .call .stage { grid-template-columns: minmax(0, 1fr) 62px; } .products .win-bot { padding: 8px 18px; }
+    @media (max-width: 960px) { .home-head, .products { grid-template-columns: minmax(0, 1fr); } .home-head { padding: 28px 0 40px; } }
+    @media (max-width: 600px) { .products .call { height: auto; } .products .call .stage { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body>
-  <div class="bg-layer" aria-hidden="true"></div>
-  <div class="bg-dots" aria-hidden="true"></div>
-
-  <div class="topbar">
-    <div class="wrap">
-      <header>
-        <a class="brand" href="/">
-          <img src="/assets/apm-labs-logo.png" alt="APM Labs" />
-          <span>APM LABS</span>
-        </a>
-        <nav>
-          <a href="#products">Products</a>
-          <a href="/changelog/">Changelog</a>
-          <a href="https://legal.apmlabs.dev/">Legal</a>
-          <a href="/contact/">Feedback</a>
-        </nav>
-      </header>
-    </div>
-  </div>
-
+  <a class="skip" href="#main">Skip to content</a>
   <div class="wrap">
-    <main>
-      <section class="hero">
-        <div>
-          <div class="kicker">
-            <span class="kicker-dot"></span>
-            INDEPENDENT DEV STUDIO &middot; LOCAL-FIRST
-          </div>
-          <h1>
-            Small, fast tools that<br />
-            <span class="subtle">stay on your machine.</span>
-          </h1>
-          <p class="lead">
-            APM Labs builds offline-first developer utilities and browser extensions.
-            No mandatory accounts, no background telemetry, and one-time pricing where software should simply be yours.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="https://ghostkey.apmlabs.dev/">Explore GhostKey &rarr;</a>
-            <a class="btn btn-ghost" href="/umbramail/">Explore UmbraMail</a>
-          </div>
-          <div class="spec-strip">
-            <span><strong>0</strong> telemetry in our apps</span>
-            <span><strong>Ed25519</strong> offline licensing</span>
-            <span><strong>SHA-256</strong> signed checksums</span>
-          </div>
-        </div>
+    <header class="top">
+      <div class="id"><a class="brand" href="/"><img src="/favicon-96.png" alt="" width="34" height="34" />APM Labs</a></div>
+      <nav aria-label="Main">
+        <a href="https://ghostkey.apmlabs.dev/">GhostKey</a>
+        <a href="/umbramail/">UmbraMail</a>
+        <a href="/#free">Free tools</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </header>
 
-        <aside class="manifest" aria-label="Studio release status">
-          <div class="manifest-bar">
-            <span class="dots"><i></i><i></i><i></i></span>
-            <span>apmlabs.dev / releases.json</span>
+    <main id="main">
+      <div class="home-head">
+        <h1>Small, fast tools that stay on your machine.</h1>
+        <p class="lead">APM Labs makes software that shows you what other people are about to see, on a call or in an inbox, while you can still fix it.</p>
+      </div>
+
+      <section class="products" id="products" aria-label="Products">
+        <article class="gk">
+          <div class="win call">
+            <div class="stage" style="padding-top:10px">
+              <div class="env">
+                <div class="tabbar"><span>.env.production</span></div>
+                <div data-n="1"><span><i>NODE_ENV</i>=production</span></div>
+                <div data-n="2"><span><i>STRIPE_SECRET_KEY</i>=<s class="on mask">{{STRIPE_KEY_1}}</s><s class="off key">sk_live_51NxYzQ9aBcD</s></span></div>
+                <div data-n="3"><span><i>OPENAI_API_KEY</i>=<s class="on mask">{{OPENAI_KEY_1}}</s><s class="off key">sk-proj-8vQpR2mTzLw</s></span></div>
+                <div data-n="4"><span><i>PORT</i>=4000</span></div>
+              </div>
+              <div class="faces on" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#28303f"/><g><path d="M12 104q2-26 38-26t38 26z" fill="#3f5f8f"/><rect x="42" y="66" width="16" height="16" rx="7" fill="#a86f4b"/><path d="M42 75q8 6 16 0v4q-8 7-16 0z" fill="#0002"/><circle cx="26" cy="48" r="5" fill="#a86f4b"/><circle cx="74" cy="48" r="5" fill="#a86f4b"/><ellipse cx="50" cy="47" rx="24" ry="27" fill="#a86f4b"/><path d="M28 30q8-12 22-12t22 12q-22-6-44 0z" fill="#2b1d16" opacity=".55"/><ellipse cx="40" cy="46" rx="2.6" ry="2.6" fill="#23160f"/><ellipse cx="60" cy="46" rx="2.6" ry="2.6" fill="#23160f"/><path d="M34 38h11M55 38h11" stroke="#2b1d16" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M50 49l-2 6h4" fill="none" stroke="#0003" stroke-width="1.6"/><path d="M44 61h12" stroke="#5e2b1d" stroke-width="2.4" stroke-linecap="round"/></g></svg><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#2a3a36"/><g><circle cx="50" cy="12" r="11" fill="#c98a3b"/><path d="M12 104q2-26 38-26t38 26z" fill="#c08a2d"/><rect x="42" y="66" width="16" height="16" rx="7" fill="#f5d7bd"/><path d="M42 75q8 6 16 0v4q-8 7-16 0z" fill="#0002"/><circle cx="26" cy="48" r="5" fill="#f5d7bd"/><circle cx="74" cy="48" r="5" fill="#f5d7bd"/><ellipse cx="50" cy="47" rx="24" ry="27" fill="#f5d7bd"/><path d="M27 40q0-24 23-24t23 24q-10-12-23-12t-23 12z" fill="#c98a3b"/><path d="M36 47q4-5 8 0M56 47q4-5 8 0" fill="none" stroke="#23160f" stroke-width="2.4" stroke-linecap="round"/><path d="M34 37q6-3 11 0M55 37q6-3 11 0" stroke="#c98a3b" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M50 49l-2 6h4" fill="none" stroke="#0003" stroke-width="1.6"/><path d="M42 58q8 11 16 0z" fill="#5e2b1d"/></g></svg><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#3d3428"/><g><path d="M12 104q2-26 38-26t38 26z" fill="#b3563c"/><rect x="42" y="66" width="16" height="16" rx="7" fill="#7a4b32"/><path d="M42 75q8 6 16 0v4q-8 7-16 0z" fill="#0002"/><circle cx="26" cy="48" r="5" fill="#7a4b32"/><circle cx="74" cy="48" r="5" fill="#7a4b32"/><ellipse cx="50" cy="47" rx="24" ry="27" fill="#7a4b32"/><path d="M26 42q-2-28 24-28t24 28q-6-14-20-15-18 0-28 15z" fill="#111318"/><ellipse cx="40" cy="46" rx="2.6" ry="2.6" fill="#23160f"/><ellipse cx="60" cy="46" rx="2.6" ry="2.6" fill="#23160f"/><path d="M34 38h11M55 38h11" stroke="#111318" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M50 49l-2 6h4" fill="none" stroke="#0003" stroke-width="1.6"/><path d="M44 61h12" stroke="#5e2b1d" stroke-width="2.4" stroke-linecap="round"/></g></svg><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#3a2d3f"/><g><path d="M22 46q0-34 28-34t28 34v32H22z" fill="#5a3520"/><path d="M12 104q2-26 38-26t38 26z" fill="#7b4b94"/><rect x="42" y="66" width="16" height="16" rx="7" fill="#d8a583"/><path d="M42 75q8 6 16 0v4q-8 7-16 0z" fill="#0002"/><circle cx="26" cy="48" r="5" fill="#d8a583"/><circle cx="74" cy="48" r="5" fill="#d8a583"/><ellipse cx="50" cy="47" rx="24" ry="27" fill="#d8a583"/><path d="M25 46q0-32 25-32t25 32q-10-18-25-20-15 2-25 20z" fill="#5a3520"/><path d="M36 47q4-5 8 0M56 47q4-5 8 0" fill="none" stroke="#23160f" stroke-width="2.4" stroke-linecap="round"/><path d="M34 37q6-3 11 0M55 37q6-3 11 0" stroke="#5a3520" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M50 49l-2 6h4" fill="none" stroke="#0003" stroke-width="1.6"/><path d="M42 58q8 11 16 0z" fill="#5e2b1d"/><g fill="#fff2" stroke="#1d2027" stroke-width="1.8"><circle cx="40" cy="46" r="8"/><circle cx="60" cy="46" r="8"/><path d="M48 46h4"/></g></g></svg></div>
+              <div class="faces off" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#28303f"/><g><path d="M12 104q2-26 38-26t38 26z" fill="#3f5f8f"/><rect x="42" y="66" width="16" height="16" rx="7" fill="#a86f4b"/><path d="M42 75q8 6 16 0v4q-8 7-16 0z" fill="#0002"/><circle cx="26" cy="48" r="5" fill="#a86f4b"/><circle cx="74" cy="48" r="5" fill="#a86f4b"/><ellipse cx="50" cy="47" rx="24" ry="27" fill="#a86f4b"/><path d="M28 30q8-12 22-12t22 12q-22-6-44 0z" fill="#2b1d16" opacity=".55"/><ellipse cx="40" cy="46" rx="6" ry="6.6" fill="#fff"/><circle cx="40" cy="46" r="2.4" fill="#23160f"/><ellipse cx="60" cy="46" rx="6" ry="6.6" fill="#fff"/><circle cx="60" cy="46" r="2.4" fill="#23160f"/><path d="M33 33q6-5 12-2M55 31q6-3 12 2" stroke="#2b1d16" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M50 49l-2 6h4" fill="none" stroke="#0003" stroke-width="1.6"/><ellipse cx="50" cy="63" rx="5" ry="7" fill="#5e2b1d"/></g></svg><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#2a3a36"/><g><circle cx="50" cy="12" r="11" fill="#c98a3b"/><path d="M12 104q2-26 38-26t38 26z" fill="#c08a2d"/><rect x="42" y="66" width="16" height="16" rx="7" fill="#f5d7bd"/><path d="M42 75q8 6 16 0v4q-8 7-16 0z" fill="#0002"/><circle cx="26" cy="48" r="5" fill="#f5d7bd"/><circle cx="74" cy="48" r="5" fill="#f5d7bd"/><ellipse cx="50" cy="47" rx="24" ry="27" fill="#f5d7bd"/><path d="M27 40q0-24 23-24t23 24q-10-12-23-12t-23 12z" fill="#c98a3b"/><ellipse cx="40" cy="46" rx="2.8" ry="1.5" fill="#23160f"/><ellipse cx="60" cy="46" rx="2.8" ry="1.5" fill="#23160f"/><path d="M34 40l11 1M55 36l11-4" stroke="#c98a3b" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M50 49l-2 6h4" fill="none" stroke="#0003" stroke-width="1.6"/><path d="M44 62q6-4 12-1" fill="none" stroke="#5e2b1d" stroke-width="2.4" stroke-linecap="round"/></g></svg><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#3d3428"/><g><path d="M12 104q2-26 38-26t38 26z" fill="#b3563c"/><rect x="42" y="66" width="16" height="16" rx="7" fill="#7a4b32"/><path d="M42 75q8 6 16 0v4q-8 7-16 0z" fill="#0002"/><circle cx="26" cy="48" r="5" fill="#7a4b32"/><circle cx="74" cy="48" r="5" fill="#7a4b32"/><ellipse cx="50" cy="47" rx="24" ry="27" fill="#7a4b32"/><path d="M26 42q-2-28 24-28t24 28q-6-14-20-15-18 0-28 15z" fill="#111318"/><ellipse cx="40" cy="46" rx="6" ry="6.6" fill="#fff"/><circle cx="40" cy="46" r="2.4" fill="#23160f"/><ellipse cx="60" cy="46" rx="6" ry="6.6" fill="#fff"/><circle cx="60" cy="46" r="2.4" fill="#23160f"/><path d="M33 33q6-5 12-2M55 31q6-3 12 2" stroke="#111318" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M50 49l-2 6h4" fill="none" stroke="#0003" stroke-width="1.6"/><ellipse cx="50" cy="63" rx="5" ry="7" fill="#5e2b1d"/></g></svg><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#3a2d3f"/><g><path d="M22 46q0-34 28-34t28 34v32H22z" fill="#5a3520"/><path d="M12 104q2-26 38-26t38 26z" fill="#7b4b94"/><rect x="42" y="66" width="16" height="16" rx="7" fill="#d8a583"/><path d="M42 75q8 6 16 0v4q-8 7-16 0z" fill="#0002"/><circle cx="26" cy="48" r="5" fill="#d8a583"/><circle cx="74" cy="48" r="5" fill="#d8a583"/><ellipse cx="50" cy="47" rx="24" ry="27" fill="#d8a583"/><path d="M25 46q0-32 25-32t25 32q-10-18-25-20-15 2-25 20z" fill="#5a3520"/><ellipse cx="40" cy="46" rx="6" ry="6.6" fill="#fff"/><circle cx="40" cy="46" r="2.4" fill="#23160f"/><ellipse cx="60" cy="46" rx="6" ry="6.6" fill="#fff"/><circle cx="60" cy="46" r="2.4" fill="#23160f"/><path d="M33 33q6-5 12-2M55 31q6-3 12 2" stroke="#5a3520" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M50 49l-2 6h4" fill="none" stroke="#0003" stroke-width="1.6"/><ellipse cx="50" cy="63" rx="5" ry="7" fill="#5e2b1d"/><g fill="#fff2" stroke="#1d2027" stroke-width="1.8"><circle cx="40" cy="46" r="8"/><circle cx="60" cy="46" r="8"/><path d="M48 46h4"/></g></g></svg></div>
+            </div>
+            <div class="win-bot"><label class="switch"><input type="checkbox" checked /><span>GhostKey is <span class="on">on</span><span class="off">off</span></span></label><span>What the call sees</span></div>
           </div>
-          <div class="manifest-body">
-            <div class="m-row">
-              <span class="m-key">ghostkey</span>
-              <span class="m-val"><span class="m-orange">v0.2.2</span> &middot; Win / Mac / Linux</span>
+          <h2><a href="https://ghostkey.apmlabs.dev/">GhostKey</a></h2>
+          <p>For developers who share their screen. It covers the API keys in your code editor during calls, and masks the ones you paste into Slack or an AI chat.</p>
+          <p class="note">Windows, with early builds for macOS and Linux. Free for 14 days, then $15 once or a smaller free version.</p>
+          <div class="row"><a class="btn" href="https://ghostkey.apmlabs.dev/">Get GhostKey</a><a class="btn quiet" href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">All downloads</a></div>
+        </article>
+
+        <article>
+          <div class="win">
+            <div class="split">
+              <div class="mail"><svg class="logo" viewBox="0 0 284 44" role="img" aria-label="Nordic Labs logo"><g><rect x="3" y="3" width="38" height="38" rx="9"/><text x="54" y="33" font-size="31" font-weight="800" textLength="226" lengthAdjust="spacingAndGlyphs">NORDIC LABS</text></g></svg><strong>Early access is open until Sunday</strong>Your member price is already in the cart.<br /><em>Shop now</em></div>
+              <div class="mail dark" aria-hidden="true"><svg class="logo" viewBox="0 0 284 44" aria-hidden="true"><g><rect x="3" y="3" width="38" height="38" rx="9"/><text x="54" y="33" font-size="31" font-weight="800" textLength="226" lengthAdjust="spacingAndGlyphs">NORDIC LABS</text></g></svg><strong>Early access is open until Sunday</strong>Your member price is already in the cart.<br /><em>Shop now</em></div>
+              <div class="edge"></div><span class="grip" aria-hidden="true">&#8596;</span>
+              <input type="range" min="8" max="92" value="50" aria-label="Move between the light and the dark version of the email" />
             </div>
-            <div class="m-row">
-              <span class="m-key">network_dlls</span>
-              <span class="m-val m-green">0 linked (0/54 VirusTotal)</span>
-            </div>
-            <div class="m-row">
-              <span class="m-key">umbramail</span>
-              <span class="m-val"><span class="m-cyan">v0.4.0</span> &middot; Chrome Web Store</span>
-            </div>
-            <div class="m-row">
-              <span class="m-key">inbox_engines</span>
-              <span class="m-val">6 local dark-mode profiles</span>
-            </div>
-            <div class="m-row">
-              <span class="m-key">licensing</span>
-              <span class="m-val">offline Ed25519 (0 servers)</span>
-            </div>
-            <div class="m-row">
-              <span class="m-key">telemetry</span>
-              <span class="m-val m-green">disabled by architecture</span>
-            </div>
+            <div class="win-bot"><label class="switch"><input type="checkbox" /><span>Repair the logo</span></label><span>Light and dark inbox</span></div>
           </div>
-        </aside>
+          <h2><a href="/umbramail/">UmbraMail</a></h2>
+          <p>For people who send email campaigns. It shows your email the way dark mode inboxes may show it, finds logos that disappear, and repairs them.</p>
+          <p class="note">A Chrome extension. Free, no account, and your emails are not uploaded.</p>
+          <div class="row"><a class="btn" href="https://chromewebstore.google.com/detail/fapmnkjinngamaaomeiofcflbmjmjkhc" target="_blank" rel="noopener">Add to Chrome, free</a><a class="btn quiet" href="/umbramail/">See how it works</a></div>
+        </article>
       </section>
 
-      <section id="products" class="block">
-        <div class="section-head">
-          <h2 class="section-title">Shipped Products</h2>
-          <span class="section-sub">Verified builds &middot; Zero cloud lock-in</span>
-        </div>
-
-        <div class="products">
-          <!-- GhostKey -->
-          <article class="product-card gk">
-            <div>
-              <div class="card-top">
-                <div class="product-id">
-                  <div class="product-icon">
-                    <img src="/assets/ghostkey-icon.png" alt="GhostKey" />
-                  </div>
-                  <div>
-                    <div class="product-name">GhostKey</div>
-                    <div class="product-sub">Desktop Security Utility</div>
-                  </div>
-                </div>
-                <span class="status-pill">LIVE &middot; v0.2.2</span>
-              </div>
-              <p class="product-desc">
-                Native Rust clipboard and screen-share secret shield. Hides live API keys inline inside VS Code, Cursor, JetBrains, Visual Studio, and Neovim while On-Air, masks secrets pasted into Slack or AI chats, and compiles with zero network DLLs.
-              </p>
-              <div class="tags">
-                <span class="tag">Rust</span>
-                <span class="tag">0 Network DLLs</span>
-                <span class="tag">IDE Companions</span>
-                <span class="tag">Free + $15 Pro</span>
-              </div>
-            </div>
-            <div class="card-links">
-              <a class="link-btn link-orange" href="https://ghostkey.apmlabs.dev/">Visit ghostkey.apmlabs.dev &rarr;</a>
-              <a class="link-btn link-subtle" href="https://github.com/apmlabsdev/GhostKey-app/releases/latest">Releases</a>
-            </div>
-          </article>
-
-          <!-- UmbraMail -->
-          <article class="product-card um">
-            <div>
-              <div class="card-top">
-                <div class="product-id">
-                  <div class="product-icon">
-                    <img src="/assets/umbramail-icon.png" alt="UmbraMail" />
-                  </div>
-                  <div>
-                    <div class="product-name">UmbraMail</div>
-                    <div class="product-sub">Dark-Mode Email QA Extension</div>
-                  </div>
-                </div>
-                <span class="status-pill">LIVE &middot; v0.4.0</span>
-              </div>
-              <p class="product-desc">
-                Chrome Side Panel simulator for 6 real dark-mode inbox engines (Gmail iOS/Android, Outlook, Apple Mail). Flags invisible black logos automatically, fixes them locally in 1 click (Halo, Cutout, Pill, CSS), and checks 102 KB Gmail clipping &amp; broken links before you send.
-              </p>
-              <div class="tags">
-                <span class="tag">Chrome Side Panel</span>
-                <span class="tag">6 Inbox Engines</span>
-                <span class="tag">1-Click Halo Fix</span>
-                <span class="tag">Free</span>
-              </div>
-            </div>
-            <div class="card-links">
-              <a class="link-btn link-indigo" href="/umbramail/">Explore UmbraMail &rarr;</a>
-              <a class="link-btn link-subtle" href="https://chromewebstore.google.com/detail/fapmnkjinngamaaomeiofcflbmjmjkhc" target="_blank" rel="noopener">Chrome Web Store</a>
-              <a class="link-btn link-subtle" href="https://legal.apmlabs.dev/umbramail/privacy.html">Privacy</a>
-            </div>
-          </article>
+      <section class="block" id="free">
+        <h2>Free, in your browser</h2>
+        <div class="facts">
+          <div><h3><a href="/tools/dark-mode-logo/">Dark mode logo fixer</a></h3><p>Drop in a dark logo and download a version that stays readable on dark backgrounds. The file never leaves your computer.</p></div>
+          <div><h3><a href="https://ghostkey.apmlabs.dev/play">Spot the Leak</a></h3><p>A game. Someone shares their screen on a call: find the secret before everyone else sees it.</p></div>
+          <div><h3><a href="/guides/logo-invisible-gmail-dark-mode/">Why is my logo invisible in Gmail dark mode?</a></h3><p>What each email app does to your design, and four ways to fix the logo, with sources.</p></div>
+          <div><h3><a href="https://ghostkey.apmlabs.dev/hide-env-while-screen-sharing">Hide .env files while screen sharing</a></h3><p>Free manual methods in VS Code, where each one stops, and what to do if a key was already shown.</p></div>
         </div>
       </section>
 
-      <section id="principles" class="block">
-        <div class="section-head">
-          <h2 class="section-title">How We Build</h2>
-          <span class="section-sub">Three non-negotiable engineering rules</span>
-        </div>
-
-        <div class="principles">
-          <div class="principle">
-            <div class="principle-num">01 / OFFLINE FIRST</div>
-            <h3>Zero phone-home DRM</h3>
-            <p>Our tools run locally on your hardware. Paid licenses verify offline using Ed25519 signatures, so your workflow never depends on our servers being online.</p>
-          </div>
-          <div class="principle">
-            <div class="principle-num">02 / VERIFIABLE</div>
-            <h3>Inspect, do not guess</h3>
-            <p>Every desktop release ships with public SHA-256 checksums, VirusTotal scans, and reproducible binary import checks so developers can audit behavior before running it.</p>
-          </div>
-          <div class="principle">
-            <div class="principle-num">03 / HONEST PRICING</div>
-            <h3>Pay once, own it</h3>
-            <p>Core utility stays free where possible. Pro tiers are straightforward one-time purchases without recurring subscription fatigue or dark patterns.</p>
-          </div>
+      <section class="block" id="principles">
+        <h2>What you can count on</h2>
+        <div class="facts">
+          <div><h3>They work without us</h3><p>The apps run on your computer and have no telemetry. Paid licenses are checked offline, so nothing stops working if our servers do.</p></div>
+          <div><h3>You can check</h3><p>Every GhostKey release has public SHA-256 checksums, a VirusTotal scan, and a command that shows it has no network code.</p></div>
+          <div><h3>You pay once</h3><p>The core stays free where possible. Pro is a single payment, never a subscription.</p></div>
         </div>
       </section>
     </main>
 
-    <footer>
-      <div class="footer-brand">
-        <img src="/assets/apm-labs-logo.png" alt="APM Labs" />
-        <span>&copy; 2026 APM Labs</span>
-      </div>
-      <div class="footer-links">
+    <footer class="foot">
+      <span>&copy; 2026 <a href="/">APM Labs</a></span>
+      <nav aria-label="More">
         <a href="https://ghostkey.apmlabs.dev/">GhostKey</a>
         <a href="/umbramail/">UmbraMail</a>
+        <a href="/tools/dark-mode-logo/">Logo fixer</a>
         <a href="/guides/logo-invisible-gmail-dark-mode/">Dark mode logo guide</a>
         <a href="/changelog/">Changelog</a>
-        <a href="https://legal.apmlabs.dev/">Privacy &amp; Terms</a>
-        <a href="/contact/">Feedback</a>
+        <a href="https://legal.apmlabs.dev/">Privacy and terms</a>
+        <a href="/contact/">Contact</a>
         <a href="https://www.youtube.com/@APMLabs_gg" target="_blank" rel="noopener">YouTube</a>
         <a href="https://www.tiktok.com/@apm.labs" target="_blank" rel="noopener">TikTok</a>
-      </div>
+      </nav>
     </footer>
   </div>
+  <script src="/assets/site.js"></script>
   <!-- Cloudflare Web Analytics: cookie-free page counts. Keep off contact/ and key.html. -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3f60cbfd12bf43cea2790987ca9b02a2"}'></script>
 </body>
