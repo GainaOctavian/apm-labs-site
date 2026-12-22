@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Preview page: not linked and not in the sitemap. To launch it, remove noindex, link it and add it to sitemap.xml. -->
+  <meta name="robots" content="noindex" />
+  <title>Will Gmail Clip My Email? Free Size and Link Check | APM Labs</title>
+  <meta name="description" content="Paste your email HTML and see if Gmail will clip it at 102 KB, what makes it big, and which links and images need a fix. Free, in your browser." />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="canonical" href="https://apmlabs.dev/tools/email-check/" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="preload" href="/assets/onest.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <style>
+    .check { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; } .check textarea { min-height: 420px; }
+    .check input[type=file] { max-width: 100%; font-size: 16px; } .check input::file-selector-button { font: inherit; font-weight: 600; color: var(--text); background: none; border: 1px solid var(--line-strong); border-radius: 9px; padding: 8px 16px; margin-right: 12px; cursor: pointer; }
+    .size { font-size: 56px; font-weight: 800; letter-spacing: -.04em; line-height: 1.1; color: var(--text); } .bad { color: var(--red); } .warn { color: #ffcf5c; } .good { color: var(--green); }
+    .bar { height: 14px; border-radius: 7px; background: var(--raised); overflow: hidden; margin: 16px 0 6px; } .bar i { display: block; height: 100%; background: currentColor; }
+    .found { list-style: none; margin-top: 24px; } .found li { padding: 14px 0; border-top: 1px solid var(--line); } .found b { color: var(--text); display: block; } .found code { font-size: 14px; }
+    @media (max-width: 800px) { .check { grid-template-columns: minmax(0, 1fr); } .check textarea { min-height: 220px; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="top">
+      <div class="id"><a class="brand" href="/"><img src="/favicon-96.png" alt="" width="34" height="34" />APM Labs</a></div>
+      <nav aria-label="Main">
+        <a href="https://ghostkey.apmlabs.dev/">GhostKey</a>
+        <a href="/umbramail/">UmbraMail</a>
+        <a href="/#free">Free tools</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="page-head"><h1>Will Gmail cut off your email?</h1><p class="lead">Gmail hides everything after about 102 KB of HTML, often including the unsubscribe link. Paste your email code to see its size, what makes it big, and links that go nowhere.</p></div>
+      <div class="check">
+        <div>
+          <label class="field" style="margin-top:0"><span>Email HTML</span><textarea id="src" class="code" spellcheck="false" placeholder="Paste the code of the email. It stays in this tab."></textarea></label>
+          <label class="field"><span>Or open an .html file</span><input type="file" id="file" accept=".html,.htm,text/html" /></label>
+          <div class="row"><button class="btn quiet small" type="button" id="sample">Show me an example</button></div>
+        </div>
+        <div aria-live="polite">
+          <p id="empty">Your result shows up here as soon as you paste.</p>
+          <div id="result" hidden>
+            <p class="size" id="size"></p>
+            <div class="bar" id="bar"><i></i></div>
+            <p id="verdict"></p>
+            <ul class="found" id="found"></ul>
+          </div>
+        </div>
+      </div>
+
+      <section class="block pair">
+        <div><h2>Check it before every send</h2><p class="lead">UmbraMail does these checks next to your email editor, and shows the email in six inboxes, with dark mode.</p><div class="row"><a class="btn" href="https://chromewebstore.google.com/detail/fapmnkjinngamaaomeiofcflbmjmjkhc" target="_blank" rel="noopener">Add to Chrome, free</a><a class="btn quiet" href="/umbramail/">See how it works</a></div></div>
+        <div class="win"><div class="split">
+              <div class="mail"><svg class="logo" viewBox="0 0 284 44" role="img" aria-label="Nordic Labs logo"><g><rect x="3" y="3" width="38" height="38" rx="9"/><text x="54" y="33" font-size="31" font-weight="800" textLength="226" lengthAdjust="spacingAndGlyphs">NORDIC LABS</text></g></svg><strong>Early access is open until Sunday</strong>Your member price is already in the cart.<br /><em>Shop now</em></div>
+              <div class="mail dark" aria-hidden="true"><svg class="logo" viewBox="0 0 284 44" aria-hidden="true"><g><rect x="3" y="3" width="38" height="38" rx="9"/><text x="54" y="33" font-size="31" font-weight="800" textLength="226" lengthAdjust="spacingAndGlyphs">NORDIC LABS</text></g></svg><strong>Early access is open until Sunday</strong>Your member price is already in the cart.<br /><em>Shop now</em></div>
+              <div class="edge"></div><span class="grip" aria-hidden="true">&#8596;</span>
+              <input type="range" min="8" max="92" value="50" aria-label="Move between the light and the dark version of the email" />
+            </div><div class="win-bot"><label class="switch"><input type="checkbox" /><span>Repair the logo</span></label></div></div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>&copy; 2026 <a href="/">APM Labs</a></span>
+      <nav aria-label="More">
+        <a href="https://ghostkey.apmlabs.dev/">GhostKey</a>
+        <a href="/umbramail/">UmbraMail</a>
+        <a href="/tools/dark-mode-logo/">Logo fixer</a>
+        <a href="/guides/logo-invisible-gmail-dark-mode/">Dark mode logo guide</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="https://legal.apmlabs.dev/">Privacy and terms</a>
+        <a href="/contact/">Contact</a>
+        <a href="https://www.youtube.com/@APMLabs_gg" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@apm.labs" target="_blank" rel="noopener">TikTok</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="/assets/site.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id), LIMIT = 102 * 1024, kb = (n) => `${(n / 1024).toFixed(1)} KB`;
+    const bytes = (s) => new TextEncoder().encode(s).length;
+    const sum = (list) => bytes(list.join(''));
+
+    function check(html) {
+      // DOMParser never runs scripts or loads images.
+      const doc = new DOMParser().parseFromString(html, 'text/html'), all = (q) => [...doc.querySelectorAll(q)], found = [];
+      const add = (title, text, items = []) => found.push({ title, text, items });
+      const links = all('a').map((a) => ({ href: (a.getAttribute('href') || '').trim(), text: a.textContent.trim().slice(0, 40) || 'image link' }));
+      const dead = links.filter((l) => !l.href || l.href === '#'), local = links.filter((l) => /^https?:\/\/(localhost|127\.0\.0\.1)\b/i.test(l.href)), plain = links.filter((l) => /^(?!https?:|mailto:|tel:|sms:|#|\{|\[|%|\*|$)/i.test(l.href));
+      const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+      if (dead.length) add(`${count(dead.length, 'link goes', 'links go')} nowhere`, 'The address is empty or only #.', dead.map((l) => l.text));
+      if (local.length) add(`${count(local.length, 'link points', 'links point')} to your own computer`, 'Nobody else can open localhost.', local.map((l) => l.text));
+      if (plain.length) add(`${count(plain.length, 'link has', 'links have')} no https://`, 'Inboxes may not open them.', plain.map((l) => l.href));
+      const noAlt = all('img:not([alt])');
+      if (noAlt.length) add(`${count(noAlt.length, 'image has', 'images have')} no alt text`, 'Many people see the text first, or only the text. Use alt="" for decoration.', noAlt.map((i) => (i.getAttribute('src') || '').slice(0, 60)));
+      const inline = html.match(/data:image\/[^"')\s]+/g) || [];
+      if (inline.length) add(`${count(inline.length, 'image is', 'images are')} built into the code`, `They add ${kb(sum(inline))}, and Gmail does not show them. Host the files and link to them.`);
+      if (all('svg').length) add('Inline SVG', 'Gmail and Outlook do not show it. Use a PNG.');
+      const comments = html.match(/<!--(?!\[if|<!\[endif)[\s\S]*?-->/g) || [], spaces = bytes(html) - bytes(html.replace(/[ \t]{2,}/g, ' ').replace(/(\r?\n\s*)+/g, '\n')), saved = sum(comments) + spaces;
+      if (saved > 1024) add(`About ${kb(saved)} you can remove`, `${kb(sum(comments))} of comments and ${kb(spaces)} of extra spaces and empty lines. An HTML minifier does it.`);
+      const css = all('style').map((s) => s.textContent);
+      if (sum(css) > 8192) add(`${kb(sum(css))} of styles`, 'Unused rules from a template are a common reason for a big email.');
+      return { size: bytes(html), found };
+    }
+
+    function show() {
+      const html = $('src').value, on = Boolean(html.trim());
+      $('empty').hidden = on; $('result').hidden = !on;
+      if (!on) return;
+      const { size, found } = check(html), state = size > LIMIT ? 'bad' : size > LIMIT * .85 ? 'warn' : 'good';
+      $('size').textContent = kb(size);
+      $('bar').className = `bar ${state}`; $('bar').firstChild.style.width = `${Math.min(100, size / LIMIT * 100)}%`;
+      $('verdict').className = state;
+      $('verdict').textContent = { bad: `Gmail will clip this. It is ${kb(size - LIMIT)} over the limit of 102 KB.`, warn: 'Close to the limit of 102 KB. Your email service adds tracking links, which can push it over.', good: 'Gmail should show all of it. The limit is 102 KB.' }[state];
+      $('found').replaceChildren(...(found.length ? found : [{ title: 'No other problems found', text: 'Links, images and extra code look fine. Send yourself a test as the last step.', items: [] }]).map((f) => {
+        const li = document.createElement('li'), b = document.createElement('b');
+        b.textContent = f.title; li.append(b, f.text);
+        for (const t of f.items.slice(0, 5)) { const c = document.createElement('code'); c.textContent = t; li.append(' ', c); }
+        if (f.items.length > 5) li.append(` and ${f.items.length - 5} more`);
+        return li;
+      }));
+    }
+    $('src').addEventListener('input', show);
+    $('file').addEventListener('change', async (e) => { if (e.target.files[0]) { $('src').value = await e.target.files[0].text(); show(); } });
+    $('sample').addEventListener('click', () => {
+      const row = '\n        <!-- product row, copied from the 2024 template -->\n        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif"><tr><td style="padding:12px 24px;color:#18181b;font-size:16px;line-height:24px">Winter jacket, member price</td></tr></table>\n\n';
+      $('src').value = `<html><body style="background:#ffffff">\n<img src="https://example.com/logo.png">\n<a href="#">Shop now</a> <a href="http://localhost:3000/sale">See the sale</a>${row.repeat(330)}<a href="https://example.com/unsubscribe">Unsubscribe</a>\n</body></html>`;
+      show();
+    });
+  </script>
+  <!-- Cloudflare Web Analytics: cookie-free page counts. Keep off contact/ and key.html. -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3f60cbfd12bf43cea2790987ca9b02a2"}'></script>
+</body>
+</html>

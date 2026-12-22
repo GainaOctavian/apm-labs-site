@@ -62,6 +62,7 @@
     .studio { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 40px; align-items: start; }
     .drop { display: block; border: 2px dashed #6b6b76; border-radius: 14px; padding: 24px; text-align: center; cursor: pointer; color: var(--text); font-weight: 650; } .drop span { display: block; color: var(--muted); font-weight: 400; font-size: 16px; } .drop:hover, .drop.drag { border-color: var(--accent); background: var(--surface); } .drop:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; } .drop input { position: absolute; opacity: 0; pointer-events: none; }
     .studio .label { margin-top: 24px; } .studio .row { margin-top: 24px; } .studio .row .btn { flex: 1 1 100%; } .err { color: var(--red); margin-top: 10px; font-size: 16px; }
+    .report { grid-column: 1 / -1; margin-top: 16px; } .report h2 { font-size: 24px; margin-bottom: 6px; } .report table { min-width: 0; margin-top: 10px; } .report td.bad { color: var(--red); }
     .stages { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .stages figure { border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; } .stages figure:first-child { grid-column: 1 / -1; } .stages figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; padding: 11px 16px; font-size: 15px; color: var(--muted); background: var(--surface); } .stages figcaption b { color: var(--text); font-weight: 650; overflow-wrap: anywhere; } .stages figure > div { height: 250px; padding: 20px; display: grid; place-items: center; grid-template: minmax(0, 1fr) / minmax(0, 1fr); } .stages figure { min-width: 0; } .stages canvas { max-width: 100%; max-height: 100%; min-width: 0; min-height: 0; } .stages figure:first-child > div { height: 170px; }
     @media (max-width: 960px) { .studio { grid-template-columns: minmax(0, 1fr); } .studio > .stages { order: -1; } }
     @media (max-width: 600px) { .stages { grid-template-columns: 1fr; } .stages figure > div, .stages figure:first-child > div { height: 130px; } }
@@ -99,6 +100,11 @@
           <figure><figcaption><b>Before, in a dark inbox</b><span id="file-meta">sample-nordic-labs.png</span></figcaption><div style="background:#181818"><canvas id="orig-dark" role="img" aria-label="Your original logo on a dark background"></canvas></div></figure>
           <figure><figcaption><b>After, dark</b><span>#181818</span></figcaption><div style="background:#181818"><canvas id="out-dark" role="img" aria-label="The fixed logo on a dark background"></canvas></div></figure>
           <figure><figcaption><b>After, light</b><span>#ffffff</span></figcaption><div style="background:#fff"><canvas id="out-light" role="img" aria-label="The fixed logo on a white background"></canvas></div></figure>
+          <div class="report" id="report" hidden>
+            <h2>How readable is it?</h2>
+            <p class="note">The share of the logo's outline that stands out from what is next to it, at 3:1 contrast or more.</p>
+            <table><thead><tr><th scope="col">Background</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody id="report-rows"></tbody></table>
+          </div>
         </div>
       </div>
 
@@ -254,7 +260,45 @@
       if (lastOutput) {
         copyToDisplay(lastOutput, outDark);
         copyToDisplay(lastOutput, outLight);
+        report();
       }
+    }
+
+    // Readability report. Off by default: open the page with ?report=1 to see it.
+    const reportOn = new URLSearchParams(location.search).has('report');
+    document.getElementById('report').hidden = !reportOn;
+    const lum = (r, g, b) => { const f = (v) => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
+
+    // Share of outline pixels that have 3:1 contrast within 3 pixels, once drawn on this background.
+    function readable(canvas, pad, bg) {
+      const w = canvas.width, h = canvas.height, sw = sourceCanvas.width, sh = sourceCanvas.height;
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d'); g.fillStyle = bg; g.fillRect(0, 0, w, h); g.drawImage(canvas, 0, 0);
+      const px = g.getImageData(0, 0, w, h).data, a = sourceCanvas.getContext('2d').getImageData(0, 0, sw, sh).data;
+      const solid = (x, y) => x >= 0 && y >= 0 && x < sw && y < sh && a[(y * sw + x) * 4 + 3] > 127;
+      const edges = [];
+      for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) if (solid(x, y) && !(solid(x - 1, y) && solid(x + 1, y) && solid(x, y - 1) && solid(x, y + 1))) edges.push([x + pad, y + pad]);
+      const step = Math.max(1, Math.floor(edges.length / 3000)); let ok = 0, all = 0;
+      for (let i = 0; i < edges.length; i += step) {
+        let lo = 1, hi = 0;
+        for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
+          const x = edges[i][0] + dx, y = edges[i][1] + dy; let l;
+          if (x < 0 || y < 0 || x >= w || y >= h) l = lum(...[1, 3, 5].map((n) => parseInt(bg.slice(n, n + 2), 16)));
+          else { const k = (y * w + x) * 4; l = lum(px[k], px[k + 1], px[k + 2]); }
+          lo = Math.min(lo, l); hi = Math.max(hi, l);
+        }
+        all++; if ((hi + .05) / (lo + .05) >= 3) ok++;
+      }
+      return all ? Math.round(ok / all * 100) : 0;
+    }
+    function report() {
+      if (!reportOn) return;
+      const pad = (lastOutput.width - sourceCanvas.width) / 2;
+      document.getElementById('report-rows').replaceChildren(...[['Gmail on iPhone, dark', '#181818'], ['Outlook.com, dark', '#222222'], ['Black', '#000000'], ['White', '#ffffff']].map(([name, bg]) => {
+        const tr = document.createElement('tr'), th = document.createElement('th'); th.scope = 'row'; th.textContent = name; tr.append(th);
+        for (const n of [readable(sourceCanvas, 0, bg), readable(lastOutput, pad, bg)]) { const td = document.createElement('td'); td.textContent = `${n}%, ${n >= 90 ? 'clear' : n >= 50 ? 'partly' : 'hard to see'}`; td.className = n >= 90 ? 'yes' : n >= 50 ? '' : 'bad'; tr.append(td); }
+        return tr;
+      }));
     }
 
     function loadFile(file) {
