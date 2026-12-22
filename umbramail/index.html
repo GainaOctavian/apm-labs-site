@@ -71,13 +71,13 @@
   <link rel="preload" href="/assets/onest.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/site.css" />
   <style>
-    .hero .split .mail { padding: 64px 24px 60px; }
+    .hero .split .mail { padding: 84px 24px 104px; }
     .inboxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 28px; margin-top: 36px; }
     .mini { border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; text-align: center; padding-top: 26px; font-size: 15px; display: grid; justify-items: center; gap: 12px; } .mini .logo { width: 170px; } .mini b { font-size: 18px; letter-spacing: -.01em; } .mini span { border-radius: 6px; padding: 5px 16px; font-weight: 700; font-size: 14px; } .mini i { font-style: normal; font-weight: 700; border-radius: 7px; padding: 7px 16px; } .mini u { text-decoration: none; justify-self: stretch; padding: 10px; margin-top: 8px; }
     figcaption { margin-top: 14px; font-size: 16px; line-height: 1.45; } figcaption strong { color: var(--text); display: block; }
-    .shot { border: 1px solid var(--line-strong); border-radius: 16px; width: min(100%, 422px); margin: 0 auto; }
+    .shot { border: 1px solid var(--line-strong); border-radius: 16px; width: 100%; height: auto; }
     @media (max-width: 960px) { .inboxes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 600px) { .inboxes { gap: 28px 14px; } .mini .logo { width: 80%; } .mini b { font-size: 15px; } figcaption { font-size: 15px; } .hero .split .mail { padding: 44px 16px 40px; } }
+    @media (max-width: 600px) { .inboxes { gap: 28px 14px; } .mini .logo { width: 80%; } .mini b { font-size: 15px; } figcaption { font-size: 15px; } .hero .split .mail { padding: 66px 16px 84px; } }
   </style>
 </head>
 <body>
@@ -88,7 +88,7 @@
       <nav aria-label="Main">
         <a href="#inboxes">Inboxes</a>
         <a href="#repair">Logo repair</a>
-        <a href="#faq">Questions</a>
+        <a href="#faq" class="wide">Questions</a>
         <a href="/tools/dark-mode-logo/">Free logo fixer</a>
         <a class="btn" href="https://chromewebstore.google.com/detail/fapmnkjinngamaaomeiofcflbmjmjkhc" target="_blank" rel="noopener">Add to Chrome</a>
       </nav>
@@ -106,10 +106,10 @@
           <p class="note">No account, and your emails are not uploaded. Also runs in Edge, Brave and Arc.</p>
         </div>
         <div class="win">
-          <div class="win-top"><span>Light inbox</span><span>Dark inbox, Gmail on iPhone</span></div>
           <div class="split">
               <div class="mail"><svg class="logo" viewBox="0 0 284 44" role="img" aria-label="Nordic Labs logo"><g><rect x="3" y="3" width="38" height="38" rx="9"/><text x="54" y="33" font-size="31" font-weight="800" textLength="226" lengthAdjust="spacingAndGlyphs">NORDIC LABS</text></g></svg><strong>Early access is open until Sunday</strong>Your member price is already in the cart.<br /><em>Shop now</em></div>
               <div class="mail dark" aria-hidden="true"><svg class="logo" viewBox="0 0 284 44" aria-hidden="true"><g><rect x="3" y="3" width="38" height="38" rx="9"/><text x="54" y="33" font-size="31" font-weight="800" textLength="226" lengthAdjust="spacingAndGlyphs">NORDIC LABS</text></g></svg><strong>Early access is open until Sunday</strong>Your member price is already in the cart.<br /><em>Shop now</em></div>
+              <span class="tag">Light inbox</span><span class="tag">Dark inbox</span>
               <div class="edge"></div><span class="grip" aria-hidden="true">&#8596;</span>
               <input type="range" min="8" max="92" value="50" aria-label="Move between the light and the dark version of the email" />
             </div>
@@ -142,10 +142,10 @@
           </ul>
           <p>Copy the new PNG, or download all repaired images in one ZIP.</p>
         </div>
-        <img class="shot" src="/assets/umbramail-studio.webp" alt="The UmbraMail panel: a dark logo before and after the halo, with sliders for the outline" width="422" height="608" loading="lazy" />
+        <img class="shot" src="/assets/umbramail-panel.webp" alt="The UmbraMail panel with the light and the dark version of an email side by side, after the logo was repaired" width="858" height="700" loading="lazy" />
       </section>
 
-      <section class="block">
+      <section class="block band">
         <h2>And the mistakes that slip through</h2>
         <div class="facts">
           <div><h3>Clipped messages</h3><p>Gmail cuts off emails above 102 KB, often with the unsubscribe link. UmbraMail shows the size before you send.</p></div>

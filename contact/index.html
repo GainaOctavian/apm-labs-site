@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <style>
     .layout { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 40px 72px; } .layout h2 { font-size: 24px; margin-bottom: 8px; } .layout aside > div { padding-bottom: 28px; margin-bottom: 28px; border-bottom: 1px solid var(--line); } .layout aside > div:last-child { border: 0; } .layout aside a { display: inline-block; padding: 4px 0; }
-    .hp { position: absolute; left: -9999px; } .field:first-child { margin-top: 0; } .status-box { margin-top: 16px; } .status-box.err { color: var(--red); } .status-box.ok { color: var(--green); }
+    .hp { position: absolute; left: -9999px; } .field:first-child { margin-top: 0; } .status-box { margin-top: 16px; } [aria-invalid] { border-color: var(--red); } .status-box.err { color: var(--red); } .status-box.ok { color: var(--green); }
     @media (max-width: 960px) { .layout { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
@@ -24,8 +24,8 @@
         <a href="https://ghostkey.apmlabs.dev/">GhostKey</a>
         <a href="/umbramail/">UmbraMail</a>
         <a href="/#free">Free tools</a>
-        <a href="/changelog/">Changelog</a>
-        <a href="/contact/" aria-current="page">Contact</a>
+        <a href="/changelog/" class="wide">Changelog</a>
+        <a href="/contact/" class="wide" aria-current="page">Contact</a>
       </nav>
     </header>
 
@@ -50,8 +50,9 @@
             </div>
           </div>
           <label class="field"><span>Message <small id="char-count">0 / 4000</small></span>
-            <textarea id="fb-message" name="message" maxlength="4000" required placeholder="What happened, and what did you expect?"></textarea>
+            <textarea id="fb-message" name="message" maxlength="4000" required placeholder="What happened, and what did you expect?" aria-describedby="fb-error"></textarea>
           </label>
+          <p class="status-box err" id="fb-error" role="alert" style="margin-top:8px"></p>
           <label class="field"><span>Your email <small>optional, only if you want a reply</small></span>
             <input id="fb-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
           </label>
@@ -96,7 +97,7 @@
 
     const msgEl = document.getElementById('fb-message');
     const countEl = document.getElementById('char-count');
-    msgEl.addEventListener('input', () => { countEl.textContent = `${msgEl.value.length} / 4000`; });
+    msgEl.addEventListener('input', () => { countEl.textContent = `${msgEl.value.length} / 4000`; msgEl.removeAttribute('aria-invalid'); document.getElementById('fb-error').textContent = ''; });
 
     document.getElementById('copy-email').addEventListener('click', async (e) => {
       try {
@@ -114,11 +115,13 @@
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       statusBox.className = 'status-box';
+      statusBox.textContent = '';
       const message = msgEl.value.trim();
       const email = document.getElementById('fb-email').value.trim();
       if (message.length < 5) {
-        statusBox.textContent = 'Please write at least a few words so we know how to help.';
-        statusBox.className = 'status-box err';
+        document.getElementById('fb-error').textContent = 'Write a few words so we know how to help.';
+        msgEl.setAttribute('aria-invalid', 'true');
+        msgEl.focus();
         return;
       }
 
