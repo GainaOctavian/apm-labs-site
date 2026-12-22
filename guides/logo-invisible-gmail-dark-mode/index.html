@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Why Is My Email Logo Invisible in Gmail Dark Mode? | APM Labs</title>
+  <meta name="description" content="Gmail darkens your email background but not your logo file. How each email client behaves, how to check, and four fixes with their drawbacks." />
+  <meta name="theme-color" content="#07080b" />
+  <link rel="canonical" href="https://apmlabs.dev/guides/logo-invisible-gmail-dark-mode/" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+  <link rel="apple-touch-icon" href="/favicon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <meta property="og:site_name" content="APM Labs" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://apmlabs.dev/guides/logo-invisible-gmail-dark-mode/" />
+  <meta property="og:title" content="Why is my email logo invisible in Gmail dark mode?" />
+  <meta property="og:description" content="Gmail darkens your email background but not your logo file. How each email client behaves, how to check, and four fixes with their drawbacks." />
+  <meta property="og:image" content="https://apmlabs.dev/assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Why is my email logo invisible in Gmail dark mode?",
+  "description": "Gmail darkens your email background but not your logo file. How each email client behaves, how to check, and four fixes with their drawbacks.",
+  "mainEntityOfPage": "https://apmlabs.dev/guides/logo-invisible-gmail-dark-mode/",
+  "image": "https://apmlabs.dev/assets/og-card.png",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "author": {
+    "@type": "Organization",
+    "name": "APM Labs",
+    "url": "https://apmlabs.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "APM Labs",
+    "url": "https://apmlabs.dev/"
+  }
+}
+  </script>
+  <style>
+    :root {
+      --bg: #07080b;
+      --bg-elev: #0d0f14;
+      --surface: #111319;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #f4f5f7;
+      --muted: #98a0ad;
+      --dim: #8a93a3;
+      --accent: #38bdf8;
+      --indigo: #818cf8;
+      --green: #34d399;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text); font-family: var(--sans);
+      font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+      min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden;
+    }
+    .bg-layer {
+      position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      background:
+        radial-gradient(ellipse 68% 42% at 50% -12%, rgba(56, 189, 248, 0.12), transparent 68%),
+        radial-gradient(ellipse 40% 30% at 85% 12%, rgba(129, 140, 248, 0.08), transparent 62%);
+    }
+    .bg-dots {
+      position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 30%, transparent 100%);
+    }
+
+    .wrap { max-width: 1060px; width: 100%; margin: 0 auto; padding: 0 24px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 8, 11, 0.8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    }
+    header { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand-group { display: flex; align-items: center; gap: 10px; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 11px; text-decoration: none;
+      color: var(--text); font-weight: 600; font-size: 14px; letter-spacing: 0.11em; white-space: nowrap;
+    }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border-strong); display: block; }
+    .nav-sep { color: var(--dim); font-family: var(--mono); font-size: 13px; }
+    .nav-crumb { font-family: var(--mono); font-size: 12px; color: #bae6fd; text-decoration: none; white-space: nowrap; }
+    nav { display: flex; align-items: center; gap: 22px; font-size: 13.5px; font-weight: 500; }
+    nav a { color: var(--muted); text-decoration: none; white-space: nowrap; transition: color 140ms ease; }
+    nav a:hover { color: #fff; }
+
+    main { flex: 1; padding: 52px 0 64px; }
+    .hero { text-align: center; max-width: 720px; margin: 0 auto 34px; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: 0.08em;
+      color: #6ee7b7; background: rgba(52, 211, 153, 0.08); border: 1px solid rgba(52, 211, 153, 0.24);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(30px, 4.4vw, 44px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; margin-bottom: 12px; color: #fff; }
+    .hero p { color: var(--muted); font-size: 16px; }
+
+    .wrap { max-width: 820px; }
+    article h2 { font-size: 22px; letter-spacing: -0.02em; line-height: 1.25; margin: 38px 0 12px; color: #fff; }
+    article h3 { font-size: 16.5px; margin: 24px 0 8px; color: #fff; }
+    article p, article ul, article ol { margin-bottom: 14px; color: #c3c9d3; }
+    article ul, article ol { padding-left: 22px; }
+    article li { margin-bottom: 6px; }
+    article a { color: #7dd3fc; }
+    article strong { color: #fff; }
+    article code, pre { font-family: var(--mono); font-size: 12.5px; }
+    article code { overflow-wrap: anywhere; }
+    pre { background: var(--bg-elev); border: 1px solid var(--border-strong); border-radius: 10px; padding: 14px; overflow-x: auto; margin-bottom: 14px; color: #dbe1ea; }
+    pre code { overflow-wrap: normal; }
+    .answer { border: 1px solid rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.07); border-radius: 12px; padding: 18px 20px; }
+    .answer p:last-child { margin-bottom: 0; }
+    .demo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0; }
+    .demo figure { border: 1px solid var(--border-strong); border-radius: 12px; overflow: hidden; }
+    .demo svg { display: block; width: 100%; height: auto; background: #181818; }
+    .demo figcaption { font-size: 12.5px; color: var(--muted); padding: 8px 12px; border-top: 1px solid var(--border); }
+    .sources li { font-size: 13.5px; }
+    footer {
+      border-top: 1px solid var(--border); padding: 26px 0 38px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      font-size: 13.5px; color: var(--dim);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: #fff; }
+
+    @media (max-width: 600px) {
+      header { height: auto; padding: 14px 0; flex-direction: column; align-items: flex-start; gap: 10px; }
+      nav { gap: 16px; flex-wrap: wrap; font-size: 13px; }
+      main { padding: 36px 0 48px; }
+    }
+    @media (max-width: 600px) { .demo { grid-template-columns: 1fr; } .hero { text-align: left; } }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true"></div>
+  <div class="bg-dots" aria-hidden="true"></div>
+
+  <div class="topbar">
+    <div class="wrap">
+      <header>
+        <div class="brand-group">
+          <a class="brand" href="/">
+            <img src="/assets/apm-labs-logo.png" alt="APM Labs" />
+            <span>APM LABS</span>
+          </a>
+          <span class="nav-sep">/</span>
+          <a class="nav-crumb" href="/guides/logo-invisible-gmail-dark-mode/">Guide</a>
+        </div>
+        <nav>
+          <a href="/tools/dark-mode-logo/">Logo Fixer</a>
+          <a href="/umbramail/">UmbraMail</a>
+          <a href="https://ghostkey.apmlabs.dev/">GhostKey</a>
+          <a href="/contact/">Feedback</a>
+        </nav>
+      </header>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <main>
+      <div class="hero"><h1>Why is my email logo invisible in Gmail dark mode?</h1><p>A practical guide for email marketers. Updated 22 December 2026.</p></div>
+      <article>
+      <div class="answer">
+        <p><strong>Short answer:</strong> in dark mode, Gmail&rsquo;s mobile app can turn your white email background dark, but it generally does not repaint the pixels inside your logo image. A black or navy logo on a transparent PNG is then dark artwork on a dark background.</p>
+        <p><strong>Safest fix:</strong> change the file itself. Add a thin light outline around the logo, or put it on its own solid light shape. A CSS logo swap alone will not help in Gmail, because Gmail ignores the dark mode media query.</p>
+      </div>
+
+      <div class="demo">
+        <figure><svg viewBox="0 0 320 90" role="img" aria-label="Before: black Nordic Labs wordmark, barely visible on a dark background"><g fill="#111111" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800"><rect x="38" y="27" width="36" height="36" rx="9"/><text x="86" y="56" textLength="196" lengthAdjust="spacingAndGlyphs">NORDIC LABS</text></g></svg><figcaption>Before: #111111 wordmark on #181818</figcaption></figure>
+        <figure><svg viewBox="0 0 320 90" role="img" aria-label="After: the same wordmark with a light outline, clearly readable"><g fill="#111111" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800"><rect x="38" y="27" width="36" height="36" rx="9"/><text x="86" y="56" textLength="196" lengthAdjust="spacingAndGlyphs">NORDIC LABS</text></g></svg><figcaption>After: the same wordmark with a light outline</figcaption></figure>
+      </div>
+
+      <h2>Why it happens, client by client</h2>
+      <p>There is no single &ldquo;dark mode&rdquo; for email. Each app decides which colors to rewrite, and the published descriptions do not always agree. Treat this as a map, not a guarantee.</p>
+
+      <h3>Gmail app on iPhone and iPad</h3>
+      <p>Usually described as the most aggressive: light backgrounds become dark, dark text becomes light, and backgrounds that were already dark can flip to light. Your <code>prefers-color-scheme</code> CSS is ignored. <a href="https://www.campaignmonitor.com/resources/guides/dark-mode-in-email/" target="_blank" rel="noopener">Campaign Monitor</a> reports that PNG, JPG and GIF files are left alone, while <a href="https://www.courier.com/blog/dark-mode-email-design" target="_blank" rel="noopener">Courier</a> warns that Gmail can apply a color filter to PNG artwork.</p>
+
+      <h3>Gmail app on Android</h3>
+      <p>Sources disagree. <a href="https://www.litmus.com/blog/the-ultimate-guide-to-dark-mode-for-email-marketers" target="_blank" rel="noopener">Litmus</a> and Courier call it a partial inversion (light areas go dark, dark areas mostly stay), while others describe a full one. It can vary with app version and device. Either way, the media query is not supported, so a dark logo on a darkened background is at risk.</p>
+
+      <h3>Gmail on desktop web</h3>
+      <p>The dark theme changes the interface, but most current sources say the email body is shown as you wrote it. One <a href="https://support.omnisend.com/en/articles/10118006-dark-mode-in-emails-guide-for-omnisend-users" target="_blank" rel="noopener">older vendor guide</a> says full inversion can happen. A logo that looks fine here tells you nothing about the phone app.</p>
+
+      <h3>Outlook for Windows (classic)</h3>
+      <p>With the Black Office theme, the message background turns dark and text colors are rewritten. Images are not recolored, and neither <code>prefers-color-scheme</code> nor Outlook.com&rsquo;s override attributes work. Readers can switch a message back to a light background with the sun button.</p>
+
+      <h3>Outlook.com and new Outlook</h3>
+      <p>Generally a partial inversion: colors are adjusted where needed, and images are not repainted. Outlook.com <a href="https://www.hteumeuleu.com/2021/emails-react-outlook-com-dark-mode/" target="_blank" rel="noopener">adds <code>data-ogsc</code> and <code>data-ogsb</code> attributes</a> to elements it recolors, and you can use them as CSS hooks. <a href="https://www.caniemail.com/features/css-at-media-prefers-color-scheme/" target="_blank" rel="noopener">Can I email</a> also lists <code>prefers-color-scheme</code> support, using those attributes.</p>
+
+      <h3>Apple Mail on iPhone, iPad and Mac</h3>
+      <p>Apple Mail supports <code>prefers-color-scheme</code>. Whether it changes colors by itself depends on the email: simple messages, or ones with transparent or plain white backgrounds, can be darkened automatically, while designed emails with their own backgrounds often stay as written. Declaring <code>color-scheme: light dark</code> <a href="https://webkit.org/blog/8840/dark-mode-support-in-webkit/" target="_blank" rel="noopener">tells Mail that you handle dark mode yourself</a>, so then supply the dark styles too.</p>
+
+      <h2>How to check your logo</h2>
+      <ol>
+        <li>Open the logo file over a <code>#181818</code> square and over pure black. If parts disappear, assume some readers will not see them.</li>
+        <li>Send a real test to the Gmail app on an iPhone and on an Android phone, with the phone set to dark theme.</li>
+        <li>Check Outlook with its dark theme on, and Apple Mail in dark appearance.</li>
+        <li>Check light mode again after every change.</li>
+      </ol>
+      <p>Preview tools and simulators, ours included, are approximations. A real device is the final check.</p>
+
+      <h2>Four ways to fix it</h2>
+
+      <h3>1. Add a light outline or halo to the PNG</h3>
+      <p><strong>Use it when</strong> the logo is dark, one or two colors, and you want one file that works everywhere without code.</p>
+      <p><strong>Drawbacks:</strong> the outline changes the mark, so check your brand rules. It disappears only on pure white; on an off-white or colored header it can show. Thin lettering may look heavy or blurry. Export at twice the display size so the edge stays clean.</p>
+
+      <h3>2. Put the logo on a solid background or pill</h3>
+      <p><strong>Use it when</strong> the logo has fine detail or several dark colors, or brand rules forbid outlines. Bake a light rounded rectangle, with some padding, into the image.</p>
+      <p><strong>Drawbacks:</strong> in dark mode it is a visible light box. A background set only in HTML or CSS is not enough, because the client can recolor it.</p>
+
+      <h3>3. Use a mid-tone logo color</h3>
+      <p><strong>Use it when</strong> you can adjust the color. A medium gray or a medium brand color stays visible on white and on near-black.</p>
+      <p><strong>Drawbacks:</strong> contrast is moderate on both. No single color reaches 4.5:1 against both white and <code>#181818</code>; about 4.2:1 is the ceiling. Aim for at least 3:1 on each. Pale and very deep brand colors do not qualify.</p>
+
+      <h3>4. Swap two logos with CSS, where supported</h3>
+      <p><strong>Use it when</strong> you control the HTML and want the exact white version of your logo in Apple Mail and Outlook.com.</p>
+      <pre><code>&lt;meta name="color-scheme" content="light dark"&gt;
+&lt;meta name="supported-color-schemes" content="light dark"&gt;
+&lt;style&gt;
+  .logo-dark { display: none; }
+  @media (prefers-color-scheme: dark) {
+    .logo-light { display: none !important; }
+    .logo-dark { display: block !important; }
+  }
+  [data-ogsc] .logo-light { display: none !important; }
+  [data-ogsc] .logo-dark { display: block !important; }
+&lt;/style&gt;
+
+&lt;img class="logo-light" src="https://example.com/logo.png"
+     width="200" alt="Nordic Labs"&gt;
+&lt;!--[if !mso]&gt;&lt;!--&gt;
+&lt;div class="logo-dark" style="display:none; mso-hide:all"&gt;
+  &lt;img src="https://example.com/logo-white.png"
+       width="200" alt="Nordic Labs"&gt;
+&lt;/div&gt;
+&lt;!--&lt;![endif]--&gt;</code></pre>
+      <p><strong>Drawbacks:</strong> Gmail will keep showing the default logo, so the default must be safe on a dark background by itself (combine with fix 1, 2 or 3). The <code>data-ogsc</code> rules only match inside an element whose text color Outlook.com has changed. The conditional comment keeps the second logo out of classic Outlook. Some editors strip <code>&lt;style&gt;</code> blocks or comments, so test the sent email.</p>
+
+      <h2>Checklist</h2>
+      <ul>
+        <li>The default logo is readable on white and on <code>#181818</code>.</li>
+        <li>It is a PNG with the intended transparency, not a JPG with an accidental white box.</li>
+        <li>The image has descriptive alt text for when images are blocked.</li>
+        <li>Any CSS swap is treated as an extra, not the only fix.</li>
+        <li>You tested on real phones in both light and dark mode.</li>
+      </ul>
+
+      <h2>Free tools</h2>
+      <ul>
+        <li><a href="/tools/dark-mode-logo/">Dark Mode Logo Fixer</a>: add a halo or a pill to your logo in the browser. Nothing is uploaded.</li>
+        <li><a href="/umbramail/">UmbraMail</a>: a free Chrome extension that simulates dark mode email clients and flags logos that may vanish.</li>
+      </ul>
+
+      <h2>Sources</h2>
+      <p>Checked on 22 December 2026. Email apps change without notice.</p>
+      <ul class="sources">
+        <li><a href="https://www.litmus.com/blog/the-ultimate-guide-to-dark-mode-for-email-marketers" target="_blank" rel="noopener">Litmus: the ultimate guide to dark mode for email marketers</a></li>
+        <li><a href="https://www.emailonacid.com/blog/article/email-development/dark-mode-for-email/" target="_blank" rel="noopener">Email on Acid: dark mode for email</a></li>
+        <li><a href="https://www.campaignmonitor.com/resources/guides/dark-mode-in-email/" target="_blank" rel="noopener">Campaign Monitor: dark mode in email</a></li>
+        <li><a href="https://www.courier.com/blog/dark-mode-email-design" target="_blank" rel="noopener">Courier: dark mode email design</a></li>
+        <li><a href="https://www.caniemail.com/features/css-at-media-prefers-color-scheme/" target="_blank" rel="noopener">Can I email: prefers-color-scheme</a></li>
+        <li><a href="https://www.hteumeuleu.com/2021/emails-react-outlook-com-dark-mode/" target="_blank" rel="noopener">Hteumeuleu: making emails react to Outlook.com dark mode</a></li>
+        <li><a href="https://support.microsoft.com/en-us/office/dark-mode-in-outlook-3e2446e0-9a7b-4189-9af9-57fb94d02ae3" target="_blank" rel="noopener">Microsoft Support: dark mode in Outlook</a></li>
+        <li><a href="https://webkit.org/blog/8840/dark-mode-support-in-webkit/" target="_blank" rel="noopener">WebKit: dark mode support</a></li>
+        <li><a href="https://support.omnisend.com/en/articles/10118006-dark-mode-in-emails-guide-for-omnisend-users" target="_blank" rel="noopener">Omnisend: dark mode in emails</a></li>
+      </ul>
+    </article>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 <a href="/">APM Labs</a></span>
+      <div class="footer-links">
+        <a href="/tools/dark-mode-logo/">Logo Fixer</a>
+        <a href="/umbramail/">UmbraMail</a>
+        <a href="https://ghostkey.apmlabs.dev/">GhostKey</a>
+        <a href="https://legal.apmlabs.dev/">Privacy &amp; Terms</a>
+        <a href="/contact/">Feedback</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Cloudflare Web Analytics: cookie-free page counts. Keep off contact/ and key.html. -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3f60cbfd12bf43cea2790987ca9b02a2"}'></script>
+</body>
+</html>
