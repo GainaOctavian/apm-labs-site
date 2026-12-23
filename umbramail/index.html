@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>UmbraMail — Fix Invisible Dark-Mode Email Logos in 1 Click</title>
-  <meta name="description" content="Free Chrome extension simulating 6 dark-mode email engines (Gmail, Outlook, Apple Mail) with 1-click local logo Halo fix &amp; Pre-Send QA." />
+  <meta name="description" content="Free Chrome extension that simulates dark mode in Gmail, Outlook and Apple Mail, checks five email apps at once, and repairs logos that disappear." />
   <meta name="theme-color" content="#09090b" />
   <link rel="canonical" href="https://apmlabs.dev/umbramail/" />
   <link rel="shortcut icon" href="/favicon.ico" />
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://apmlabs.dev/umbramail/" />
   <meta property="og:title" content="UmbraMail — Fix Invisible Dark-Mode Email Logos in 1 Click" />
-  <meta property="og:description" content="Preview 6 real inbox dark-mode engines right inside Chrome and fix invisible black logos locally with Smart Halo, Cutout, Pill, or CSS. 100% free." />
+  <meta property="og:description" content="See a simulation of five dark mode email apps inside Chrome and repair logos that disappear with an outline, a badge or CSS. Free." />
   <meta property="og:image" content="https://apmlabs.dev/assets/og-umbramail.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -32,10 +32,10 @@
         "name": "UmbraMail",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Chrome, Edge, Brave",
-        "softwareVersion": "0.4.0",
+        "softwareVersion": "0.5.0",
         "url": "https://apmlabs.dev/umbramail/",
         "downloadUrl": "https://chromewebstore.google.com/detail/fapmnkjinngamaaomeiofcflbmjmjkhc",
-        "description": "Free local-first Chrome Side Panel extension for dark-mode email QA across 6 inbox engines with 1-click local logo contrast auto-fix.",
+        "description": "Free local-first Chrome Side Panel extension for checking emails in five simulated dark mode email apps and repairing logos that disappear.",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "publisher": { "@type": "Organization", "name": "APM Labs", "url": "https://apmlabs.dev/" }
       },
@@ -47,7 +47,7 @@
             "name": "Why do black transparent PNG logos disappear in Gmail iOS and Outlook Dark Mode?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Some email apps, such as Gmail on iOS and Outlook on Windows, can turn a light email background dark while leaving the pixels of a transparent PNG as they are. A black logo then sits on dark grey and almost disappears. UmbraMail detects this and adds a white halo locally, which blends in on white backgrounds and stands out on dark ones."
+              "text": "Some email apps, such as Gmail on iOS and Outlook on Windows, can turn a light email background dark while leaving the pixels of a transparent PNG as they are. A black logo then sits on dark grey and almost disappears. UmbraMail detects this and adds a white outline locally, which blends in on white backgrounds and stands out on dark ones."
             }
           },
           {
@@ -55,7 +55,7 @@
             "name": "Does UmbraMail upload my email drafts or brand assets to any server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. UmbraMail works inside your Chrome side panel. Your email and your images are not uploaded. There are no accounts and no analytics. One thing to know: version 0.4.0 loads the pictures in the email from the internet. If the email contains a tracking pixel, your own preview can count as an open."
+              "text": "No. UmbraMail works inside your Chrome side panel. Your email and your images are not uploaded. There are no accounts and no analytics. One thing to know: to show the email, its pictures are loaded from the servers they are already on. Since version 0.5.0, the preview replaces the tracking pixels it recognizes, so they are not loaded."
             }
           },
           {
@@ -78,7 +78,7 @@
     .inboxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 28px; margin-top: 36px; }
     .mini { border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; text-align: center; padding-top: 26px; font-size: 15px; display: grid; justify-items: center; gap: 12px; } .mini .logo { width: 170px; } .mini b { font-size: 18px; letter-spacing: -.01em; } .mini span { border-radius: 6px; padding: 5px 16px; font-weight: 700; font-size: 14px; } .mini i { font-style: normal; font-weight: 700; border-radius: 7px; padding: 7px 16px; } .mini u { text-decoration: none; justify-self: stretch; padding: 10px; margin-top: 8px; }
     figcaption { margin-top: 14px; font-size: 16px; line-height: 1.45; } figcaption strong { color: var(--text); display: block; }
-    .shot { border: 1px solid var(--line-strong); border-radius: 16px; width: 100%; height: auto; }
+    .shot { border: 1px solid var(--line-strong); border-radius: 16px; width: 100%; max-width: 426px; height: auto; justify-self: center; }
     @media (max-width: 960px) { .inboxes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 600px) { .inboxes { gap: 28px 14px; } .mini .logo { width: 80%; } .mini b { font-size: 15px; } figcaption { font-size: 15px; } .hero .split .mail { padding: 66px 16px 84px; } }
   </style>
@@ -139,14 +139,14 @@
         <div>
           <h2>Repair the logo without opening a design tool</h2>
           <ul class="ticks" style="margin-top:20px">
-            <li><b>Halo:</b> a thin outline that you do not see on white and that stands out on dark</li>
-            <li><b>Cutout:</b> removes the white box around a badge and keeps the white text inside</li>
-            <li><b>Pill:</b> puts the logo on its own rounded background</li>
+            <li><b>Outline:</b> a thin edge that you do not see on white and that stands out on dark</li>
+            <li><b>Remove box:</b> removes the white box around a badge and keeps the white text inside</li>
+            <li><b>Badge:</b> puts the logo on its own rounded background</li>
             <li><b>CSS:</b> a snippet that swaps two logos in Apple Mail and Outlook.com</li>
           </ul>
-          <p>Copy the new PNG, or download all repaired images in one ZIP.</p>
+          <p>Copy the new PNG, or download all repaired images in one ZIP. After you replace them in your email, capture it again: UmbraMail shows which old ones are still there.</p>
         </div>
-        <picture><source media="(max-width: 600px)" srcset="/assets/umbramail-panel-dark.webp" width="426" height="440" /><img class="shot" src="/assets/umbramail-panel.webp" alt="The UmbraMail panel with the light and the dark version of an email side by side, after the logo was repaired" width="858" height="430" loading="lazy" /></picture>
+        <img class="shot" src="/assets/umbramail-split.webp" alt="The UmbraMail panel with the light and the dark version of an email side by side, after the logo was repaired" width="852" height="1200" loading="lazy" />
       </section>
 
       <section class="block band">
@@ -154,7 +154,7 @@
         <div class="facts">
           <div><h3>Clipped messages</h3><p>Gmail cuts off emails above 102 KB, often with the unsubscribe link. UmbraMail shows the size before you send.</p></div>
           <div><h3>Links that go nowhere</h3><p>It lists buttons that still point to <code>#</code> or <code>localhost</code>, and images without alt text.</p></div>
-          <div><h3>Proof for a client</h3><p>Export a report with light mode, Gmail and Outlook side by side, and save it as PDF.</p></div>
+          <div><h3>Proof for a client</h3><p>Export a report with light mode and all five dark email apps, and save it as PDF.</p></div>
           <div><h3>Works where you work</h3><p>Open it next to Klaviyo, HubSpot, Mailchimp, Stripo, Beefree or Gmail, or drop an <code>.eml</code> or <code>.html</code> file on the panel.</p></div>
         </div>
       </section>
@@ -169,11 +169,11 @@
         <div class="faq">
           <details open>
             <summary>Why do black transparent PNG logos disappear in Gmail iOS and Outlook Dark Mode?</summary>
-            <p>Some email apps, such as Gmail on iOS and Outlook on Windows, can turn a light email background dark while leaving the pixels of a transparent PNG as they are. A black logo then sits on dark grey and almost disappears. UmbraMail detects this and adds a white halo locally, which blends in on white backgrounds and stands out on dark ones.</p>
+            <p>Some email apps, such as Gmail on iOS and Outlook on Windows, can turn a light email background dark while leaving the pixels of a transparent PNG as they are. A black logo then sits on dark grey and almost disappears. UmbraMail detects this and adds a white outline locally, which blends in on white backgrounds and stands out on dark ones.</p>
           </details>
           <details>
             <summary>Does UmbraMail upload my email drafts or brand assets to a server?</summary>
-            <p>No. UmbraMail works inside your Chrome side panel. Your email and your images are not uploaded. There are no accounts and no analytics. One thing to know: version 0.4.0 loads the pictures in the email from the internet. If the email contains a tracking pixel, your own preview can count as an open.</p>
+            <p>No. UmbraMail works inside your Chrome side panel. Your email and your images are not uploaded. There are no accounts and no analytics. One thing to know: to show the email, its pictures are loaded from the servers they are already on. Since version 0.5.0, the preview replaces the tracking pixels it recognizes, so they are not loaded.</p>
           </details>
           <details>
             <summary>Which email editors work with UmbraMail?</summary>
